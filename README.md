@@ -6,7 +6,7 @@ Project-neutral rules, skills, hooks and workflow for AI coding assistants (Curs
 |-------|------------|-------|
 | **Generic** | `.ai-config` (this one) | methods (triple-loop SDD, DDD, BDD, TDD), coding practice, commit convention, architecture, design system, testing, observability, scripts, Kubernetes practice, hooks |
 | **Product** | `kapita/.ai-config` | personas, use cases, user flows, vision, strategy, requirements, brand and design-system specifics (`kapita-*`) |
-| **Shipdeck** | `shipdeck/.ai-config` | run, platform, cicd, infra: stage, IAM, source of truth, the release, documentation, spec and product tubes, the concrete cluster (`shipdeck-*`); the enabler skills (`enabler-*`) are Kapita's, in `kapita-v2/.ai-config` |
+| **Shipdeck** | `shipdeck/.ai-config` | run, platform, cicd, infra: stage, IAM, source of truth, the release, documentation, spec and product tubes, the concrete cluster (`shipdeck-*`); the enabler skills (`enabler-*`) are Kapita's, in `kapita/.ai-config` |
 
 Rule of thumb: if it would still be true for a project that is not Kapita and is not Shipdeck, it belongs here.
 
