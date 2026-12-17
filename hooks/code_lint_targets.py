@@ -141,6 +141,39 @@ def _mobile_target(prefix: str, rel: str) -> LintTarget | None:
     )
 
 
+def _rust_target(workspace: str) -> Callable[[str, str], "LintTarget | None"]:
+    """A Cargo workspace linted from the repository root: the package is the folder that holds `src/` or `tests/`."""
+
+    def build(prefix: str, rel: str) -> LintTarget | None:
+        if not (rel.endswith(".rs") or rel.endswith("Cargo.toml")):
+            return None
+        parts = rel.split("/")
+        if parts[0] not in {"apps", "packages"}:  # spikes and the workspace manifest
+            return None
+        ends = [i for i, part in enumerate(parts) if part in {"src", "tests", "Cargo.toml"}]
+        if not ends or ends[0] < 2:
+            return None
+        package = parts[ends[0] - 1]
+        make = f"make -C {prefix.rstrip('/')}" if prefix else "make"
+        scope = f"WORKSPACE={workspace}"
+        return LintTarget(
+            stack="rust",
+            key=f"{prefix}{workspace}/{package}",
+            label=package,
+            package="/".join(parts[: ends[0]]),
+            cmd=f"{make} lint-rust {scope} PACKAGE={package}",
+            extra=f"Also `{make} format-rust {scope}`. Fix all clippy warnings.",
+        )
+
+    return build
+
+
+def resolve_rust_lint_target(path: str) -> LintTarget | None:
+    return _first_target(path, "backend-rust", _rust_target("backend-rust")) or _first_target(
+        path, "frontend-rust", _rust_target("frontend-rust")
+    )
+
+
 def resolve_backend_lint_target(path: str) -> LintTarget | None:
     return _first_target(path, "backend", _backend_target)
 
@@ -158,6 +191,7 @@ def resolve_lint_target(path: str) -> LintTarget | None:
         resolve_backend_lint_target,
         resolve_web_lint_target,
         resolve_mobile_lint_target,
+        resolve_rust_lint_target,
     ):
         target = resolver(path)
         if target is not None:

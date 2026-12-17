@@ -15,6 +15,7 @@ _STACK_HEADING = {
     "backend": "Backend (ruff + mypy per package)",
     "web": "Web (eslint; add type-check / app build when TS or CSS @apply changed)",
     "mobile": "Mobile (flutter analyze per package)",
+    "rust": "Rust (clippy and rustfmt per package)",
 }
 
 _STACK_SKILL = {
@@ -44,7 +45,7 @@ def main() -> None:
     lines = [
         "Before ending this task, run lint on every package you edited and fix all errors:"
     ]
-    for stack in ("backend", "web", "mobile"):
+    for stack in ("backend", "web", "mobile", "rust"):
         items = by_stack.get(stack)
         if not items:
             continue
@@ -65,7 +66,8 @@ def main() -> None:
             "Policy: `.ai-config/rules/generic-rules.md` (lint before finish). "
             f"Backend: {_STACK_SKILL['backend']}. "
             f"Web: {_STACK_SKILL['web']}. "
-            f"Mobile: {_STACK_SKILL['mobile']}.",
+            f"Mobile: {_STACK_SKILL['mobile']}. "
+            "Rust: the repository's V2 skills.",
         ]
     )
 

@@ -79,6 +79,14 @@ class ResolveLintTargetTest(unittest.TestCase):
             "make -C kapita/frontend-mobile lint-package PACKAGE=apps/app-mobile",
         )
 
+    def test_rust_package_is_linted_from_the_repository_root(self) -> None:
+        target = resolve_lint_target("shipdeck/backend-rust/apps/svc-x/src/lib.rs")
+        self.assertEqual("rust", target.stack)
+        self.assertEqual("make -C shipdeck lint-rust WORKSPACE=backend-rust PACKAGE=svc-x", target.cmd)
+        nested = resolve_lint_target("frontend-rust/packages/core/lib/ui-kit/tests/a.rs")
+        self.assertEqual("make lint-rust WORKSPACE=frontend-rust PACKAGE=ui-kit", nested.cmd)
+        self.assertIsNone(resolve_lint_target("shipdeck/frontend-rust/spikes/web-framework/core/src/lib.rs"))
+
     def test_unrelated_paths_are_ignored(self) -> None:
         for path in (
             "kapita/docs/architecture/a.md",
