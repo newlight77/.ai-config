@@ -37,14 +37,14 @@ Each suite groups its tests in its own folder. Backend: under `tests/`. Web: und
 
 Minimum coverage of each level, measured per package (generic rule 24; a repository's own coverage rule overrides these values):
 
-| Platform | Unit | Use case | Feature | UI | Sanity |
-|---|---|---|---|---|---|
-| Backend | 50% | 50% | 50% | — | 80% |
-| Web | 40% | 40% | 40% | 50% | 60% |
+| Platform | Unit | Use case | Feature | UI | Sanity | Overall |
+|---|---|---|---|---|---|---|
+| Backend | 50% | 50% | 50% | — | 80% | 70% |
+| Web | 40% | 40% | 40% | 50% | 60% | 50% |
 
 - Contract tests have no coverage minimum: they must exist and pass.
 - A new or changed package meets these minimums; never lower one to make a build pass.
-- A package's overall merged gate (in CI configuration) applies in addition.
+- Overall is the merged coverage of all levels of a package. It applies in addition to the level minimums.
 
 ## Unit test scope
 

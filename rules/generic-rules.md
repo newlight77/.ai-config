@@ -29,9 +29,9 @@
 23. **Say clearly what the user has to do or decide**: In every report, plan and status update, separate what the agent did from what is waiting on the user, and put the second part where it cannot be missed. Use two explicit labels: **You do** (an action only the user can take: a secret or setting in GitHub or the cluster, a credential, a permission, a push or release the agent was not allowed to do, something to check in a browser) and **You decide** (a choice the agent should not make: scope, a security or policy trade-off, a production change, a new dependency). Under each label say exactly what, where (file, setting or URL) and, for a decision, the options in the format below. Name the consequence of waiting when there is one. **Format of a decision:** one numbered question per decision, then lettered options (A, B, C) with the recommended one first and marked "(Recommended)"; each option gets one line saying what it means and its main trade-off or cost; give a one-line reason for the recommendation; two to four options, never an open question; when several decisions are pending, number them so that one short reply can answer all (for example "1A 2B"). The same applies when the agent stops mid-task to ask: it states the options and its recommendation, not only the question. Never bury these in the middle of a long summary, never leave a pending question implied, and never present "nothing needed from you" unless that is true. A list of open items states for each who owns it (agent or user). Evidence, tests and commits still follow rules 10 and 12.
 24. **Test coverage** (rule 8): suites are grouped in `unit/`, `use_case/` (web: `use-case/`), `feature/`, `ui/` (frontend), `sanity/` and `contract/` folders. Every context has unit, use case and feature tests; every `svc-*` and `app-*` also has sanity and contract tests, because it is a deployed, running service. These are the default minimums, per level and per package; a repository's own coverage rule (`kapita-rules.md` rule 12, `shipdeck-rules.md` rule 16) **overrides** this one.
 
-    | Platform | Unit | Use case | Feature | UI | Sanity |
-    |---|---|---|---|---|---|
-    | Backend | 50% | 50% | 50% | — | 80% |
-    | Web | 40% | 40% | 40% | 50% | 60% |
+    | Platform | Unit | Use case | Feature | UI | Sanity | Overall |
+    |---|---|---|---|---|---|---|
+    | Backend | 50% | 50% | 50% | — | 80% | 70% |
+    | Web | 40% | 40% | 40% | 50% | 60% | 50% |
 
-    Never lower a minimum to make a build pass. Details: `.ai-config/skills/testing.md`.
+    Overall is the merged coverage of all levels of a package. Never lower a minimum to make a build pass. Details: `.ai-config/skills/testing.md`.
