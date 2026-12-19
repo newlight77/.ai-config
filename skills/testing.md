@@ -2,7 +2,7 @@
 
 **When to use:** Adding/updating tests, coverage, Robot Framework, CI test workflows.
 
-**Entry point:** the workspace `AGENTS.md`. Strategy source of truth: the project's `docs/testing/Testing-Strategy.md` (see [`canonical.md`](../canonical.md)). **Coverage gates:** the project's `docs/testing/Coverage-Thresholds.md` (per-platform per-type minimums, lcov filters, `COVERAGE_ENFORCE`). Project-specific suites and scenario catalogs live in the project's own testing skill (Kapita: `kapita-testing.md`). Tool-side testing (functional-test catalog, stages): see the Shipdeck test tube skill (`enabler-test-tube-skills.md`).
+**Entry point:** the workspace `AGENTS.md`. Strategy source of truth: the project's `docs/testing/Testing-Strategy.md` (see [`canonical.md`](../canonical.md)). **Coverage requirement:** generic rule 24, overridden by the coverage rule of the repository (`kapita-rules.md` rule 12, `shipdeck-rules.md` rule 16); how it is measured and enforced: the project's `docs/testing/Coverage-Thresholds.md` where it exists (lcov filters, `COVERAGE_ENFORCE`). Project-specific suites and scenario catalogs live in the project's own testing skill (Kapita: `kapita-testing.md`). Tool-side testing (functional-test catalog, stages): see the Shipdeck test tube skill (`enabler-test-tube-skills.md`).
 
 ## Strategy
 
@@ -10,9 +10,41 @@
 - **Use case:** **invoke use case classes** (`execute` / `run` / etc.) with **faked or mocked ports**—this is how domain rules and orchestration are asserted. **Do not** treat the use-case suite as a place to “move” former domain unit tests; there must be **no** unit tests for the domain layer.
 - **Corner cases & domain coverage:** add **more use case tests** (additional scenarios, boundary conditions, failure paths) to raise coverage on domain behavior—**not** by adding unit tests against domain **services** or by moving files from `unit/` to `use_case/`.
 - **Feature:** cross-hexagon flow within a context (e.g. `tests/feature/` with real DB or HTTP stack as defined per package)
-- UI: component/page behavior (frontend only)
+- **UI:** component/page behavior (frontend only)
+- **Contract:** the routes a `svc-*` / `app-*` serves and calls, against reviewed snapshots
 - **Sanity:** app-level smoke flows (e.g. `backend/apps/<app>/tests/sanity/`); run via `make test-sanity` / `make test-sanity-package PACKAGE=...` from `backend/`
 - Robot Framework: end-to-end functional validation when user-facing behavior changes
+
+## Test suites and folders
+
+Each suite groups its tests in its own folder. Backend: under `tests/`. Web: under `test/`, where the use-case folder is `use-case/`.
+
+| Suite | Folder | Required for |
+|---|---|---|
+| Unit | `unit/` | every context, `svc-*`, `app-*` |
+| Use case | `use_case/` (web: `use-case/`) | every context, `svc-*`, `app-*` |
+| Feature | `feature/` | every context, `svc-*`, `app-*` |
+| UI | `ui/` | frontend only, where there are components or pages |
+| Sanity | `sanity/` | `svc-*`, `app-*` |
+| Contract | `contract/` | `svc-*`, `app-*` |
+
+- `svc-*` and `app-*` also need sanity and contract tests because they are deployed, running services.
+- **Contract:** what a service or app serves stays equal to its reviewed snapshot (`tests/contract/baselines/`), and every operation it calls on another service is served by that service's snapshot.
+- A change to a package that lacks a required suite adds it for the behavior it touches.
+- **Rust (`backend-rust/`):** feature tests are currently `tests/feature_*.rs` files (`shipdeck-rust-backend-skills.md`).
+
+## Coverage requirement
+
+Minimum coverage of each level, measured per package (generic rule 24; a repository's own coverage rule overrides these values):
+
+| Platform | Unit | Use case | Feature | UI | Sanity |
+|---|---|---|---|---|---|
+| Backend | 50% | 50% | 50% | — | 80% |
+| Web | 40% | 40% | 40% | 50% | 60% |
+
+- Contract tests have no coverage minimum: they must exist and pass.
+- A new or changed package meets these minimums; never lower one to make a build pass.
+- A package's overall merged gate (in CI configuration) applies in addition.
 
 ## Unit test scope
 
@@ -37,7 +69,7 @@ Use-case tests exercise the **real** use-case class and substitute **all ports**
 
 ## Practices
 
-- Add appropriate tests per change (unit/use case/feature/UI/sanity)
+- Add appropriate tests per change (unit/use case/feature/UI/sanity/contract)
 - **`make test` / `test-*` / `format` / `format-*` / `lint` / `lint-*`:** print per-target and per-package durations via `scripts/make/make_time/make_time.py` (see `scripts/README.md` § Make target timing)
 - **Web interactive surface hover:** assert panel/list CSS classes in UI/feature tests; do not add hover checks to Robot suites (see the project's design-system doc)
 - Prefer **use case tests** for business corner cases; **do not** add domain coverage by unit-testing **services** in isolation
