@@ -25,7 +25,8 @@ Each repository's structure: its `docs/architecture/` (atomic hexagonal architec
 - **B4. Drivers translate.** A driver turns the wire format (JSON, CSV, file layouts, query strings, streaming)
   into domain types and domain errors into statuses. The domain never sees a request model.
 - **B5. Apps compose, contexts decide.** Only composition roots wire ports to adapters. An app mounts routers,
-  decides who may call them, and holds no business rule.
+  decides who may call them, and holds no business rule. For a router that several apps mount, the context may
+  offer one `configurator` module outside its hexagons: a composition root they all call.
 
 ## Frontend: atomic hexagonal
 
