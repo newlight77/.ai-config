@@ -16,6 +16,34 @@ Each repository's structure: its `docs/architecture/` (atomic hexagonal architec
   `docs/architecture/decisions/`, Kapita `docs/archive/kapita-v1/decisions/`.)
 - **A4. No cross-context import of a domain core.**
 
+- **A5. One source of truth.** The owner of data keeps the only authoritative copy. Consumers read the owner
+  directly, never through another app's BFF. A replica folded from the owner's change feed is allowed; it keeps the
+  last view it read while the owner is away, and uses a code default only before it has ever read.
+- **A6. The owner creates its schema**, at start, idempotently. No foreign key crosses a context.
+
+## Services, identity and edges
+
+- **E1. Service calls use service credentials** issued by the owner, never a person's identity. A role is for people.
+- **E2. Fail closed, fail visibly.** A missing URL or token refuses the call; it never falls back to the owner's
+  database or to an open route. A fallback to defaults is logged with its cause. A read that a deletion or another
+  irreversible step depends on raises on failure; it never answers "nothing found".
+- **E3. Sign-in worlds are separate** (staff, tool users, customers, services). One identity provider serves a world;
+  its apps keep no password or user store of their own. Verifiers hold public keys, never a shared signing secret,
+  and take issuer and audience from configuration.
+- **E4. The stage travels with the request** where one instance serves several stages: a header or a per-stage token,
+  refused when they disagree. Stages are kept apart in storage, and production data is a permission.
+- **E5. Systems meet only at named contracts** (an API, a feed or a file), each with its own token and base-URL
+  setting, and each saying what happens when the other side is away. Separately owned repositories share no package.
+- **E6. Machine input is verified.** An inbound webhook is signed and time-bounded, and accepts an allow list of
+  fields. What leaves for another system or a customer is an allow list too.
+
+## Delivery
+
+- **D1. Git is the deploy interface.** A release builds once; promotion moves a pin and rebuilds nothing.
+- **D2. Secrets live outside the repositories**; only sealed ciphertext is committed.
+- **D3. Generated manifests that a build or another system reads are committed**, and CI fails when one is stale.
+- **D4. Functional tests never target a product's production.** Production is watched, not exercised.
+
 ## Backend: hexagonal
 
 - **B1. Dependencies point inward.** `domain/` (`core`, `ports`, `use_cases`) imports nothing from `driver/` or
