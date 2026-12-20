@@ -1,0 +1,41 @@
+# Coding Rules
+
+**Mandatory** for every repository of the workspace (generic rule 26). Read the section of the area you change; the skill named in it says how.
+
+## Backend code
+
+Skill: [`backend.md`](../skills/backend.md).
+
+- Use existing domain/use-case/adapter folder conventions; maintain context boundaries
+- Explicit error types at boundaries; do not leak internal errors to API/UI
+- Retry/timeout policies in adapters where required
+- Consistent response envelopes for success/error; document contract changes in docs/api
+
+## Makefile
+
+Skill: [`makefile.md`](../skills/makefile.md).
+
+- **Verbs are fixed** — do not introduce new top-level verbs; extend existing groups with `<verb>-<component>`.
+- **Aggregates call sub-targets** — `make test` expands to `make test-unit test-use-case test-feature test-sanity`; it does not duplicate logic.
+- **`PACKAGE=` targets** operate on one package directory relative to the repo root; the path is passed verbatim to the underlying tool.
+- **No implicit env loading in Makefile** — each target explicitly references the correct env file; `export` at the top of the Makefile is banned.
+- **CI never calls `run-*`, `docker-up`, or `seed-*` against production** without an explicit guard variable.
+- **Timing wrappers** — `test-*`, `format-*`, `lint-*` are wrapped by `scripts/make/make_timing/make-timing.mk` to print durations.
+
+## Environment files
+
+Skill: [`env-files.md`](../skills/env-files.md).
+
+- **`template` files are committed**; all files containing real credentials are `.gitignore`d.
+- **`local` overrides `template`**: load `<kind>.<component>.template.env` first, then `<kind>.<component>.local.env` to override.
+- **Component prefix matches kind**: `bff-*` for BFF apps, `web-*` for SPAs, `svc-*` for services, `seed-*` for seed scripts.
+- **For tool namespaces, only `template` and `local` qualifiers exist alongside the namespace value** — there is no `dev`/`staging` variant because there is no dev/staging instance.
+- **One file per (kind, component, namespace) tuple** — never combine stages in one file.
+
+## Bug finding
+
+Skill: [`bug-finding.md`](../skills/bug-finding.md).
+
+- Do not claim a bug is critical without a trigger scenario.
+- Do not open a PR unless highly confident the bug is real **and** the fix is correct **and** the user requested a PR/commit.
+- If no critical bug is found, post a short **"no critical bugs found"** summary with what was scanned. This is the expected outcome most of the time.

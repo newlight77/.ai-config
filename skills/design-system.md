@@ -45,13 +45,7 @@ Full spec: the project's `docs/architecture/2.design-system.md` § Interactive s
 
 ## Rules
 
-- State the project's brand values and typefaces in its design-system skill; design to them
-- WCAG 2.1 AA contrast, accessible focus states
-- Use the shared card components; avoid bespoke glassmorphism or card implementations
-- **Interactive surface hover (web):** three mandatory rules for panels/cards and list rows (above); implement via the shared utility stylesheet and the project's panel / opt-out / list-item classes
-- Always check `core-ui` before creating new UI; reuse via props/variants and composition
-- When a web `core-ui` component is added, export it from the appropriate barrel, add its CSS to `src/styles/index.css`, and add UI tests.
-- When a mobile design-system/core-ui widget is added, export it through the package’s public barrel, use `AppPalette`/theme values, and add widget tests.
+**Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
 
 ## Mobile shell molecules (generic)
 

@@ -25,10 +25,7 @@
 
 ## MCP usage rules
 
-- Load the matching Figma skill/tool guidance before writing to Figma (`figma-use`, `figma-generate-design`, `figma-generate-diagram`, `figma-design-to-code`).
-- Read before write: inspect the file's existing pages, components and variables; reuse, do not duplicate.
-- Build incrementally, one screen or section at a time, and verify each.
-- Implementing from Figma: fetch design context for the exact node, then translate to `core-ui` components and tokens, not pixel-copied CSS (see `react-design.md`).
+**Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
 
 ## Related skills
 

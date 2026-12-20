@@ -12,10 +12,7 @@
 
 ## Code Standards
 
-- Use existing domain/use-case/adapter folder conventions; maintain context boundaries
-- Explicit error types at boundaries; do not leak internal errors to API/UI
-- Retry/timeout policies in adapters where required
-- Consistent response envelopes for success/error; document contract changes in docs/api
+**Rules (mandatory):** [`rules/coding-rules.md`](../rules/coding-rules.md).
 
 ## Lint before finishing (mandatory)
 

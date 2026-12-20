@@ -93,8 +93,4 @@ A seed may target any single namespace: `enabler`, `build`, `run`, `infra`, `cic
 
 ## Rules
 
-- **`template` files are committed**; all files containing real credentials are `.gitignore`d.
-- **`local` overrides `template`**: load `<kind>.<component>.template.env` first, then `<kind>.<component>.local.env` to override.
-- **Component prefix matches kind**: `bff-*` for BFF apps, `web-*` for SPAs, `svc-*` for services, `seed-*` for seed scripts.
-- **For tool namespaces, only `template` and `local` qualifiers exist alongside the namespace value** — there is no `dev`/`staging` variant because there is no dev/staging instance.
-- **One file per (kind, component, namespace) tuple** — never combine stages in one file.
+**Rules (mandatory):** [`rules/coding-rules.md`](../rules/coding-rules.md).

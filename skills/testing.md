@@ -39,17 +39,11 @@ Required suites and minimum coverage: [`rules/testing-rules.md`](../rules/testin
 
 ## Unit test scope
 
-**Unit** tests cover **configuration**, **driver** (inbound) adapters, and **driven** (outbound) adapters, plus **narrow exceptional cases** that belong at adapter boundaries (parsing, mapping, error translation, wiring)—still **not** the domain core.
-
-**There are no unit tests against the domain:** do not unit-test `domain/` entities, value objects, domain **services**, ports as types only, or use case classes in isolation. Domain behavior and orchestration are asserted through **use case tests** (and broader tests where applicable).
+**Rules (mandatory):** [`rules/testing-rules.md`](../rules/testing-rules.md).
 
 ## Use case test isolation
 
-Use-case tests exercise the **real** use-case class and substitute **all ports** with fakes or mocks so there is no real network, database, or production adapter I/O.
-
-- **Backend:** Fakes in `tests/use_case/conftest.py`; **pytest fixtures** inject them (per-test scope); optional `@pytest.mark.use_case` in some `pytest.ini` files.
-- **Web:** `test/use-case/` with Vitest; fake repositories or mocked ports.
-- **Mobile:** `test/use_case/` with Dart fakes or mocks; no real Dio / platform storage in that suite.
+**Rules (mandatory):** [`rules/testing-rules.md`](../rules/testing-rules.md).
 
 ## Layout (must mirror `src`)
 

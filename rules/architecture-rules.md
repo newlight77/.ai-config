@@ -45,3 +45,14 @@ Each repository's structure: its `docs/architecture/` (atomic hexagonal architec
 A rule that a script can check is checked by the repository's architecture target, and a change to a rule
 updates its check. Known differences between a rule and the code are listed in the repository's file, not left
 implicit.
+
+## Further architecture rules
+
+Skill: [`architecture.md`](../skills/architecture.md).
+
+- No cross-context imports of domain core
+- A service owns its database (ADR 0033, valid for every project: Shipdeck `docs/architecture/decisions/`, Kapita `docs/archive/kapita-v1/decisions/`). Cross-domain and cross-capability callers use that service's API. An in-process driven adapter is only for contexts of the same domain composed in the owning process.
+- Extract reusable atomic UI into the platform design-system/core-ui package; keep feature-specific behavior in context presentation.
+- Place **feature objects/views/pages/widgets** inside the owning domain/capability context; do not promote domain-specific UI into platform design-system/core-ui packages.
+- Split large pages/components into smaller presentational components, hooks, helpers, or use-case orchestration before adding more behavior.
+- Enforce dependency inversion: use ports in domain, adapters in infrastructure.

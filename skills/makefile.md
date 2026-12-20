@@ -173,9 +173,4 @@ Convention: `clean` must never touch source files or `.env` files.
 
 ## General rules
 
-- **Verbs are fixed** — do not introduce new top-level verbs; extend existing groups with `<verb>-<component>`.
-- **Aggregates call sub-targets** — `make test` expands to `make test-unit test-use-case test-feature test-sanity`; it does not duplicate logic.
-- **`PACKAGE=` targets** operate on one package directory relative to the repo root; the path is passed verbatim to the underlying tool.
-- **No implicit env loading in Makefile** — each target explicitly references the correct env file; `export` at the top of the Makefile is banned.
-- **CI never calls `run-*`, `docker-up`, or `seed-*` against production** without an explicit guard variable.
-- **Timing wrappers** — `test-*`, `format-*`, `lint-*` are wrapped by `scripts/make/make_timing/make-timing.mk` to print durations.
+**Rules (mandatory):** [`rules/coding-rules.md`](../rules/coding-rules.md).

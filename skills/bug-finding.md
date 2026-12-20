@@ -32,9 +32,7 @@
 
 ## Safety rules
 
-- Do not claim a bug is critical without a trigger scenario.
-- Do not open a PR unless highly confident the bug is real **and** the fix is correct **and** the user requested a PR/commit.
-- If no critical bug is found, post a short **"no critical bugs found"** summary with what was scanned. This is the expected outcome most of the time.
+**Rules (mandatory):** [`rules/coding-rules.md`](../rules/coding-rules.md).
 
 ## Output format
 
@@ -65,4 +63,3 @@
 
 **Notable non-critical observations:** [optional, brief — or omit]
 ```
-
