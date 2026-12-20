@@ -50,6 +50,26 @@ Use-case tests exercise the **real** use-case class and substitute **all ports**
 - **Web:** `test/use-case/` with Vitest; fake repositories or mocked ports.
 - **Mobile:** `test/use_case/` with Dart fakes or mocks; no real Dio / platform storage in that suite.
 
+## Feature test scope
+
+A **feature** test runs a flow across hexagons inside one bounded context (`tests/feature/`), with the real database
+or HTTP stack the package defines. On the frontend it also covers component and page behavior.
+
+## UI test scope
+
+A **UI** test asserts component and page behavior (`test/ui/`, frontend only).
+
+## Sanity test scope
+
+A **sanity** test is a smoke flow of a whole `svc-*` or `app-*` (`backend/apps/<app>/tests/sanity/`): it starts and
+serves its main routes. It stays hermetic, with no live network.
+
+## Contract test scope
+
+A **contract** test keeps what a `svc-*` or `app-*` serves equal to its reviewed snapshot
+(`tests/contract/baselines/`), and checks that every operation it calls on another service is in that service's
+snapshot.
+
 ## Robot end-to-end vocabulary
 
 **Rule 13.** **Robot E2E vocabulary**: Functional Robot suites under `testing/e2e/backend/` use **business-domain language** in test-case titles, `[Documentation]`, and keywords invoked from test cases (no URLs, HTTP codes, or wire-format jargon there). Technical calls belong in `libraries/ApiLibrary.py` and resource keyword bodies. See the Robot Framework E2E section in `.ai-config/skills/testing.md`.
