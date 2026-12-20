@@ -12,30 +12,21 @@
 |---------|--------|-------|
 | `kind` | `bff`, `web`, `svc`, `seed` | Type of the app or script |
 | `component` | e.g. `bff-backoffice`, `web-enabler`, `svc-product-tube`, `seed-kapita` | Full component name; prefix matches `kind` (`bff-*`, `web-*`, `svc-*`, `seed-*`) |
-| `namespace` | `dev`, `staging`, `prod`, `enabler`, `build`, `run`, `infra`, `cicd`, `platform`, `local`, `template` | `local` = developer machine; `template` = checked-in defaults with no secrets |
+| `namespace` | a stage (`dev`, `staging`, `prod`), a tool namespace, `local`, `template` | `local` = developer machine; `template` = checked-in defaults with no secrets |
 
 Files **end** with `.env` — the kind is the first segment, not a file extension prefix.
 
 ## Single-instance tool namespaces
 
-The six tool namespaces — `enabler`, `build`, `run`, `infra`, `cicd`, `platform` — each deploy **one instance only** (no dev/staging copy). The app names follow `app-<namespace>-bff` and `app-<namespace>-web`; `kind` = `namespace` in every case:
+A tool namespace deploys **one instance only** (no dev/staging copy). Its apps are `app-<namespace>-bff` and `app-<namespace>-web`:
 
-| Namespace | BFF env file | Web env file |
-|-----------|-------------|-------------|
-| `enabler` | `bff.bff-enabler.enabler.env` | `web.web-enabler.enabler.env` |
-| `build` | `bff.bff-build.build.env` | `web.web-build.build.env` |
-| `run` | `bff.bff-run.run.env` | `web.web-run.run.env` |
-| `infra` | `bff.bff-infra.infra.env` | `web.web-infra.infra.env` |
-| `cicd` | `bff.bff-cicd.cicd.env` | `web.web-cicd.cicd.env` |
-| `platform` | `bff.bff-platform.platform.env` | `web.web-platform.platform.env` |
+```
+bff.bff-<namespace>.<namespace>.env      web.web-<namespace>.<namespace>.env
+bff.bff-<namespace>.template.env         web.web-<namespace>.template.env
+bff.bff-<namespace>.local.env            web.web-<namespace>.local.env
+```
 
-Each also has a `template` and optionally a `local` variant:
-```
-bff.bff-enabler.template.env
-bff.bff-enabler.local.env
-web.web-enabler.template.env
-web.web-enabler.local.env
-```
+The namespaces of a repository are listed in its own skills (Kapita: `enabler-build-site-skills.md`; Shipdeck: `shipdeck-infra-skills.md`).
 
 ## Product / multi-stage apps (backoffice, main BFF, …)
 
@@ -68,28 +59,11 @@ svc.svc-product-tube.template.env
 
 Seeds are namespace-scoped, not app-scoped. The component name is `seed-<namespace>`:
 
-**Kapita product namespaces:**
 ```
-seed.seed-kapita.dev.env
-seed.seed-kapita.staging.env
-seed.seed-kapita.prod.env
-seed.seed-kapita.local.env
-seed.seed-kapita.template.env
-
-seed.seed-enabler.enabler.env
-seed.seed-enabler.template.env
+seed.seed-<namespace>.<namespace>.env    seed.seed-<namespace>.template.env
 ```
 
-**Shipdeck tool namespaces** (one pair per namespace):
-```
-seed.seed-build.build.env       seed.seed-build.template.env
-seed.seed-run.run.env           seed.seed-run.template.env
-seed.seed-platform.platform.env seed.seed-platform.template.env
-seed.seed-cicd.cicd.env         seed.seed-cicd.template.env
-seed.seed-infra.infra.env       seed.seed-infra.template.env
-```
-
-A seed may target any single namespace: `enabler`, `build`, `run`, `infra`, `cicd`, `platform`, `dev`, `staging`, `prod`.
+A product with stages carries one file per stage, plus `local` and `template`. A seed targets a single namespace.
 
 ## Rules
 
