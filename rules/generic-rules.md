@@ -35,3 +35,4 @@
     | Web | 40% | 40% | 40% | 50% | 60% | 50% |
 
     Overall is the merged coverage of all levels of a package. Never lower a minimum to make a build pass. Details: `.ai-config/skills/testing.md`.
+25. **Architecture** (rule 6): follow `.ai-config/rules/architecture-rules.md` (hexagonal backend, atomic hexagonal frontend, data ownership) and the architecture rules of the repository you work in.

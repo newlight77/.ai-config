@@ -2,13 +2,15 @@
 
 **When to use:** Hexagonal layout, vertical slices, ports/adapters, cross-context boundaries.
 
-**Entry point:** the workspace `AGENTS.md`. Structural source of truth: the project's `docs/architecture/1.atomic-hexagonal-architecture.md` (see [`canonical.md`](../canonical.md)).
+**Rules (mandatory):** [`rules/architecture-rules.md`](../rules/architecture-rules.md), plus the repository's `kapita-architecture-rules.md` or `shipdeck-architecture-rules.md`. This file is the how-to; on a conflict the rules win.
+
+**Entry point:** the workspace `AGENTS.md`. Structural source of truth: the project's atomic hexagonal architecture document (Kapita `docs/architecture/1.atomic-hexagonal-architecture.md`, Shipdeck `docs/architecture/atomic-hexagonal-architecture.md`) (see [`canonical.md`](../canonical.md)).
 
 ## Principles
 
 - **Hexagonal**: domain core isolated; adapters implement ports; dependencies inward
 - **Wire formats** (CSV, bulk upload layouts, export filenames, MIME/streaming): decode and map in **driving** adapters (e.g. BFF); domain use cases accept **domain types** only—see `docs/architecture/1.atomic-hexagonal-architecture.md` (“Wire formats and driver-side serialization”)
-- **Atomic Design (UI)**: atoms → molecules → organisms → templates → featured objects/views/pages
+- **Atomic Design (UI)**: atoms → molecules → organisms → templates → featured objects/views/pages; a level never uses a higher one, and only the container level calls the backend (rules F2, F3)
 - **Vertical Slice**: each context self-contained with ports, adapters, tests
 - **Modularization**: keep small modules with focused responsibilities, enforce hexagon boundaries and avoid cross-context imports
 - **Observability:** Log and trace at hexagon boundaries; see `.ai-config/skills/observability.md`
