@@ -2,7 +2,7 @@
 
 **When to use:** Adding/updating tests, coverage, Robot Framework, CI test workflows.
 
-**Entry point:** the workspace `AGENTS.md`. Strategy source of truth: the project's `docs/testing/Testing-Strategy.md` (see [`canonical.md`](../canonical.md)). **Coverage requirement:** [`rules/testing-rules.md`](../rules/testing-rules.md), overridden by the coverage rule of the repository (`kapita-rules.md` rule 12, `shipdeck-rules.md` rule 16); how it is measured and enforced: the project's `docs/testing/Coverage-Thresholds.md` where it exists (lcov filters, `COVERAGE_ENFORCE`). Project-specific suites and scenario catalogs live in the project's own testing skill (Kapita: `kapita-testing.md`). Tool-side testing (functional-test catalog, stages): see the Shipdeck test tube skill (`enabler-test-tube-skills.md`).
+**Entry point:** the workspace `AGENTS.md`. Strategy source of truth: the project's `docs/testing/Testing-Strategy.md` (see [`canonical.md`](../canonical.md)). **Coverage requirement:** [`rules/testing-rules.md`](../rules/testing-rules.md), overridden by the coverage rule of the repository (`kapita-testing-rules.md`, `shipdeck-testing-rules.md`); how it is measured and enforced: the project's `docs/testing/Coverage-Thresholds.md` where it exists (lcov filters, `COVERAGE_ENFORCE`). Project-specific suites and scenario catalogs live in the project's own testing skill (Kapita: `kapita-testing.md`). Tool-side testing (functional-test catalog, stages): see the Shipdeck test tube skill (`enabler-test-tube-skills.md`).
 
 ## Strategy
 

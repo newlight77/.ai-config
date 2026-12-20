@@ -39,3 +39,18 @@ Skill: [`bug-finding.md`](../skills/bug-finding.md).
 - Do not claim a bug is critical without a trigger scenario.
 - Do not open a PR unless highly confident the bug is real **and** the fix is correct **and** the user requested a PR/commit.
 - If no critical bug is found, post a short **"no critical bugs found"** summary with what was scanned. This is the expected outcome most of the time.
+
+## Observability, shell, lint, scripts and generated files
+
+**Rule 9.** **Observability**: Propagate identity and debug context across clients and BFF (`.ai-config/skills/observability.md`); structured logs at boundaries; no PII in telemetry.
+
+**Rule 16.** **Agent shell (non-interactive)**: When the agent runs shell copies on macOS, use `/bin/cp -f` (not `cp -f`) to avoid `cp -i` overwrite prompts; agent terminals cannot accept interactive `y/n` input. See `.ai-config/skills/shell.md`.
+
+**Rules 17–19. Lint before finishing.** Fix every error before ending the turn or committing:
+- **Backend** (17; Python in `src/`, tests or `scripts/`): package lint, ruff and mypy. Hooks track the touched packages (`backend.md` § *Lint before finishing*).
+- **Web** (18; `.ts`, `.tsx`, `.css`, tests): `make -C frontend-web lint-package PACKAGE=…`; `type-check` when TypeScript changed; verify the app build when Tailwind `@apply` CSS changed (`web.md`).
+- **Mobile** (19; Dart): `make -C frontend-mobile lint-package PACKAGE=…` (`flutter analyze`; `mobile.md`).
+
+**Rule 20.** **Python-first scripts**: New repo utilities under `scripts/` should be Python (`python3 scripts/<domain>/<tool>/<tool>.py`, with a `README.md` in the tool folder) with tests in `scripts/tests/` when logic is non-trivial. Shell is acceptable only for thin Makefile glue, required executable hooks, or documented legacy helpers. See `.ai-config/skills/scripts.md`.
+
+**Rule 21.** **Build-time generated files are never committed**: Anything a build step generates or copies from a monorepo original is a *transient build material* — produced during the build, baked into the image, and not needed afterwards. Untrack it (`git rm --cached`) and add it to `.gitignore`; never commit the refreshed copy; edit the original, never the copy. **Distinguish this from committed generated artifacts** — files a manual `make` target produces that are *inputs* to a build (for example an architecture map JSON or a releases timeline). Those stay tracked because the build copies them in rather than producing them, and CI guards their freshness with a `--check` mode. The test is whether the build produces the file or consumes it. See `.ai-config/skills/scripts.md`; the documentation bundle is the reference case (`shipdeck/.ai-config/skills/shipdeck-documentation-tube-skills.md`).

@@ -1,8 +1,15 @@
 # Testing Rules
 
-**Mandatory** for every repository of the workspace (generic rule 24). A repository's own coverage rule
-(`kapita-rules.md` rule 12, `shipdeck-rules.md` rule 16) **overrides** the coverage values here.
+**Mandatory** for every repository of the workspace (generic rules 8, 13 and 24). A repository's own coverage rule
+(`kapita-testing-rules.md`, `shipdeck-testing-rules.md`) **overrides** the coverage values here.
 Method, scope of each suite and conventions: `.ai-config/skills/testing.md`.
+
+## Tests with every change
+
+Add or update tests as applicable (rule 8). Unit test paths **mirror `src`** (`tests/unit/driven/spi/user/test_user_repository.py`).
+Raise domain coverage with more use case tests, never with domain unit tests or by moving them into the use case
+folder. A new web context is scaffolded with `vitest.config.mts` and `test/support/test-router.tsx` (`testing.md`
+§ *Web frontend Vitest conventions*).
 
 ## Test suites
 
@@ -42,3 +49,7 @@ Use-case tests exercise the **real** use-case class and substitute **all ports**
 - **Backend:** Fakes in `tests/use_case/conftest.py`; **pytest fixtures** inject them (per-test scope); optional `@pytest.mark.use_case` in some `pytest.ini` files.
 - **Web:** `test/use-case/` with Vitest; fake repositories or mocked ports.
 - **Mobile:** `test/use_case/` with Dart fakes or mocks; no real Dio / platform storage in that suite.
+
+## Robot end-to-end vocabulary
+
+**Rule 13.** **Robot E2E vocabulary**: Functional Robot suites under `testing/e2e/backend/` use **business-domain language** in test-case titles, `[Documentation]`, and keywords invoked from test cases (no URLs, HTTP codes, or wire-format jargon there). Technical calls belong in `libraries/ApiLibrary.py` and resource keyword bodies. See the Robot Framework E2E section in `.ai-config/skills/testing.md`.

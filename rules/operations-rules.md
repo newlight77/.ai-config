@@ -22,3 +22,7 @@ Skill: [`kubernetes-cluster.md`](../skills/kubernetes-cluster.md).
 - No second ingress controller: k3s already ships Traefik in `kube-system`.
 - No plaintext `.env` in the config repository.
 - No lasting drift that only exists as a live edit.
+
+## Infrastructure as code
+
+**Rule 22.** **Infrastructure and cluster as code**: The infrastructure and the cluster must be rebuildable from the repositories alone, so the whole stack can be recreated and redeployed quickly (for example when changing provider). Every change to a server or to the cluster is made in code first and committed: node setup in the configuration-management repository (playbooks and variables, with the real inventory derived from an example), everything that runs in the cluster in the GitOps repository (applications, chart values, resources, sealed secrets) and the Helm charts. A GitOps controller with `selfHeal` reverts a live `kubectl` edit; change git, not the cluster. A manual change is allowed only as an emergency or a one-off and must be reproduced in code in the same session, with the playbook made idempotent. Never leave a setting that exists only on a machine; prefer provider-agnostic code and keep the rebuild runbook current. See `.ai-config/skills/kubernetes-cluster.md`; the concrete layout is in `shipdeck/.ai-config/rules/shipdeck-rules.md` (rule 5) and `shipdeck-infra-skills.md`.
