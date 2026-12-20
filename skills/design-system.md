@@ -6,12 +6,7 @@
 
 ## TSX Styling
 
-- One `className` per HTML element; dedicated CSS file per component
-- One CSS file per page; class names `<project>-*-page__*`; no shared CSS across pages
-- Generic components: own classNames; featured components override via their CSS file—not multiple classNames in TSX
-- Never hardcode colors, spacing, or typography; use design tokens
-  - Web: Tailwind utilities backed by CSS variables (`bg-background`, `text-text-secondary`)
-  - Mobile: `AppPalette.*` and theme values
+**Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
 
 ## Component Hierarchy
 
@@ -19,10 +14,7 @@ Atoms → Molecules → Organisms → Templates → Pages. Feature-specific beha
 
 ## Placement
 
-- Platform design-system/core-ui packages are for generic, reusable, token-driven atomic components/widgets only.
-- Domain/capability contexts own feature objects, featured views/widgets, routed pages/screens, and components/widgets with product/domain behavior.
-- When extracting from a page/screen, first decide whether the result is generic UI (platform design-system/core-ui) or context-specific presentation (`presentation/components` / `presentation/featured`).
-- Avoid adding API calls, use-case orchestration, routing decisions, providers, or domain vocabulary to generic UI packages; pass behavior through props/callbacks.
+**Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
 
 ## Figma ↔ code token sync
 
@@ -32,14 +24,9 @@ Atoms → Molecules → Organisms → Templates → Pages. Feature-specific beha
 
 ## Interactive surface hover (web)
 
+**Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
+
 When adding or changing panels, cards, or list rows on web:
-
-1. **Outermost panel/card:** primary-colour border + slight lift on hover.
-2. **Nested panel/card:** no border highlight or lift on hover.
-3. **List item in a panel/card:** subtle transparent background only (`color-mix(in srgb, var(--text-primary) 5%, transparent)`); no border or lift.
-
-- Implement once in a shared utility stylesheet of `core-ui` (`styles/utilities/interactive-surface.css`); consumers opt in with the project's panel class, opt out on nested surfaces, and use a registered row class for list items
-- Do not add page-local `:hover` border/lift on panel shells or list rows
 
 Full spec: the project's `docs/architecture/2.design-system.md` § Interactive surface hover.
 

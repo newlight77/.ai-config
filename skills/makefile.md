@@ -26,8 +26,6 @@ Install dependencies for a component.
 | `install-<component>` | `poetry install` / `pnpm install` for one app or service |
 | `install-package` | Install a single package; accepts `PACKAGE=` |
 
-Convention: idempotent; safe to re-run. No side effects beyond the local virtualenv / `node_modules`.
-
 ---
 
 ### `build` / `build-*`
@@ -40,8 +38,6 @@ Compile, bundle or type-check artefacts.
 | `build-<component>` | Build one app or service (e.g. `pyinstaller`, `pnpm build`) |
 | `build-package` | Build a single package; accepts `PACKAGE=` |
 
-Convention: produces deterministic artefacts; does not start a server; does not touch the database.
-
 ---
 
 ### `run` / `run-*`
@@ -52,8 +48,6 @@ Start a component locally for development.
 |--------|-------------|
 | `run` | Start the default / primary app |
 | `run-<component>` | Start one app or service in the foreground (hot-reload where available) |
-
-Convention: uses `.env.<kind>.<component>.local.env` when present, falls back to `.template.env`. Never used in CI.
 
 ---
 
@@ -76,8 +70,6 @@ Run the test suite or a subset of it.
 | `coverage-merge` | Merge coverage from multiple runs |
 | `coverage-merge-package` | Merge coverage for one package; accepts `PACKAGE=` |
 
-Convention: tests never write to production or staging; they never depend on the cluster being up. The `test` aggregate must be safe to run on CI without extra setup beyond `install`.
-
 ---
 
 ### `seed` / `seed-*`
@@ -89,8 +81,6 @@ Populate a namespace or service with initial or test data.
 | `seed-<namespace>` | Seed the named namespace (`dev`, `staging`, `prod`, `enabler`, `build`, …) |
 | `seed-<component>` | Seed data owned by one component (e.g. `seed-offers`, `seed-retro-planning`) |
 | `seed-<component>-clear` | Remove seeded data for one component |
-
-Convention: reads credentials from `seed.<seed-<namespace>|seed-<component>>.<namespace>.env`; must be idempotent or provide a matching `*-clear` target. Never seeds `prod` without explicit opt-in (`CONFIRM_PROD=true`).
 
 ---
 
@@ -105,8 +95,6 @@ Auto-format source files.
 | `format-check` | Check formatting without writing (CI gate) |
 | `format-check-package` | Check one package; accepts `PACKAGE=` |
 
-Convention: `format` modifies files; `format-check` exits non-zero if anything would change. CI always calls `format-check`.
-
 ---
 
 ### `lint` / `lint-*`
@@ -118,8 +106,6 @@ Static analysis and type checking.
 | `lint` | Lint all packages |
 | `lint-package` | Lint one package; accepts `PACKAGE=` and `MYPY_PACKAGE=` (backend) |
 | `lint-fix` | Auto-fix safe lint violations |
-
-Convention: `lint` must be zero-exit on a clean tree. `lint-fix` is local-only; CI calls `lint` without fix.
 
 ---
 
@@ -136,8 +122,6 @@ Database schema migrations (backend only).
 | `migrate-stamp` | Stamp the DB to a revision without running SQL; accepts `REVISION=` |
 | `migrate-force` | Force-apply a specific revision; use with caution |
 
-Convention: never run against `prod` without a backup checkpoint. Migration targets read the DB URL from the env file for the active namespace.
-
 ---
 
 ### `docker` / `docker-*`
@@ -153,8 +137,6 @@ Container lifecycle for local development and CI.
 | `docker-e2e-up` | Start the e2e compose stack (`docker-compose.e2e.yml`) |
 | `docker-e2e-down` | Stop the e2e compose stack |
 
-Convention: `docker-up` uses the default `docker-compose.yml`; e2e variants use `docker-compose.e2e.yml`. CI uses `docker-compose.e2e.ci.yml` (no host-mount volumes, amd64 pinned).
-
 ---
 
 ### `clean` / `clear-*`
@@ -166,8 +148,6 @@ Remove generated artefacts or test state.
 | `clean` | Remove build outputs, `__pycache__`, dist dirs |
 | `clear-test-account` | Delete the current session's test account data |
 | `clear-test-account-all` | Delete all test account data (use with care) |
-
-Convention: `clean` must never touch source files or `.env` files.
 
 ---
 

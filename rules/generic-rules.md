@@ -19,6 +19,8 @@ Read the files of the areas you touch; `process-rules.md` applies to every chang
 | `process-rules.md` | evidence, fail-safe, commits, reporting | 10, 11, 12, 23 |
 | `architecture-rules.md` | system design, data ownership, hexagonal and atomic layers | 6, 25 |
 | `testing-rules.md` | suites, coverage, Robot vocabulary | 8, 13, 24 |
-| `coding-rules.md` | observability, shell, lint, scripts, generated files, backend code, Makefile, env files, bug finding | 9, 16–21, 26 |
+| `observability-rules.md` | propagation, logging, analytics privacy | 9 |
+| `spec-rules.md` | specs and reviews | 26 |
+| `coding-rules.md` | shell, lint, scripts, generated files, backend code, Makefile, env files, bug finding | 16–21, 26 |
 | `frontend-rules.md` | design system, placement, Figma | 7, 14, 15, 26 |
 | `operations-rules.md` | infrastructure as code, cluster | 22, 26 |

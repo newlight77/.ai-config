@@ -4,15 +4,7 @@
 
 ## Principle: rebuildable from the repositories
 
-The infrastructure and the cluster must be recreatable from the repositories alone, so the whole stack can be redeployed quickly (for example when changing provider).
-
-- Every change to a node or to the cluster is made **in code first** and committed:
-  - node setup, k3s and kubelet arguments: Ansible (playbooks and `group_vars`; the real `hosts.yaml` is derived from `hosts.yaml.example` and stays gitignored);
-  - everything that runs in the cluster: the config repository (Argo CD Applications, chart values, resources, sealed secrets) and the Helm charts.
-- Argo CD runs with `selfHeal`: a live `kubectl edit` is reverted. **Change git, not the cluster.**
-- A manual change on a node or in the cluster is allowed only as an emergency or a one-off (for example deleting a stuck pod). Reproduce it in code **in the same session**, and make the playbook idempotent so re-running it is a no-op.
-- Never leave a setting that exists only on a machine. If a value, flag or secret cannot be reproduced from the repositories, record it (README or runbook) and, for secrets, in a sealed-secret inventory.
-- Prefer provider-agnostic code: no provider-specific addresses or names outside the inventory. Keep the cluster rebuild runbook current when a step changes.
+**Rules (mandatory):** [`rules/operations-rules.md`](../rules/operations-rules.md), rule 22.
 
 ## Hard requirements (agent)
 

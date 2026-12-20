@@ -23,11 +23,7 @@ Same rules as the architecture doc § Frontend mobile — app shell and placemen
 
 ## Flutter refactor habits
 
-- Prefer `StatelessWidget` / `ConsumerWidget`; push state to `ConsumerStatefulWidget` or notifiers only when needed.
-- Extract repeated subtrees as top-level widgets with `const` constructors; generic → `core-ui`, domain → context `presentation/`.
-- Keep `CustomPainter` and overlays in `feature/`; parents handle layout and `RepaintBoundary`.
-- Split huge `State` classes with mixins or `part` files only when navigation improves; prefer small collaborators under `presentation/`.
-- Required constructor args and `@immutable` widgets over deep `Map` payloads.
+**Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
 
 ## Lint before finishing (mandatory)
 

@@ -37,7 +37,4 @@ Composer hooks track touched packages (`.ai-config/hooks/post-tool.py`) and the 
 
 ## Logging (JSON)
 
-Structured JSON with: timestamp, level, service, env, correlation_id, request_id, user_id, actor, operation, resource, status, duration_ms, error_code, error_message, trace_id, span_id, version.
-
-- Never log PII or secrets; redact sensitive fields
-- Log at ingress/egress boundaries; propagate correlation IDs across all calls
+**Rules (mandatory):** [`rules/observability-rules.md`](../rules/observability-rules.md).

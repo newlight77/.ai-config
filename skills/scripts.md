@@ -4,11 +4,7 @@
 
 ## Python-first
 
-- **Layout:** one folder per tool, **`scripts/<domain>/<tool>/<tool>.py`**, with a `README.md` beside it (purpose, pre-requisites, usage, impacts). Group tools by domain (for example `architecture`, `backend`, `ci`, `deploy`, `docs`, `git`, `make`, `testing`); add a domain only when none fits. A tool that imports another adds that tool's folder to `sys.path` explicitly.
-- **Default:** implement new repo utilities as **`python3 scripts/<domain>/<tool>/<tool>.py`** (stdlib when possible; match the patterns of the existing tools).
-- **Shell exceptions:** thin Makefile glue, hooks that must be executable shell, platform-specific one-liners, or documented legacy helpers — do not rewrite those without a concrete need.
-- **Tests:** add `scripts/tests/test_<name>.py` (unittest) for non-trivial script logic. Doc generators may keep tests in `scripts/docs/tests/`.
-- **Docs:** add or update the tool's `README.md` and its row in `scripts/README.md` when adding a script or changing CLI subcommands.
+**Rules (mandatory):** [`rules/coding-rules.md`](../rules/coding-rules.md).
 
 ## Make target timing
 

@@ -1,5 +1,7 @@
 # Spec-Driven Development (triple loop, reviews, consolidation)
 
+**Rules (mandatory):** [`rules/spec-rules.md`](../rules/spec-rules.md).
+
 **When to use:** Implementing, documenting or investigating a piece of intent that has (or should have) a spec in a domain's `specs/` folder; picking "the next thing to do" in a domain; writing a new spec; handling a spec in review; consolidating a finished spec into the docs.
 
 **Conventions (the project supplies the paths):** a spec per file `SPEC-<CODE>-<NNN>-<slug>.md` in `<domain>/specs/`; a queue `specs/queue.yaml` per domain; a generated global queue (never edited by hand); spec, queue and review-checklist templates; a queue generator with a `--check` mode. Kapita: `docs/architecture/domains/` (`QUEUE.md`, `_templates/`), `make generate-spec-queue`, ADRs 0048 and 0049. **Tool side** (queue generation, status checks, tube view): Shipdeck spec tube skill.
@@ -19,18 +21,14 @@
 | 7 Consolidate into the documentation | `done` | owner team (you may draft it) |
 | 8 Pick another spec, or re-iterate | next pick, or `done` → `draft` / `ready` | owner team |
 
-**You run steps 3 and 4 and stop at `functional-review`.** Never write a review line and never set `done` yourself: reviews are signed by people.
-
 ## 1. Pick (step 3)
 
 1. Open the global queue ("Next up"), or the domain's `queue.yaml` when the task names a domain. Take the **topmost** entry; `in-progress` comes before `ready`.
-2. Only `ready` specs can be picked. A `draft` spec is not work to start: list its open questions to the owner team instead. A spec in review is waiting for a person, not for you. Never reorder a queue (the owner team sets the order).
 3. Set the spec `in-progress` in **both** the spec front matter and `queue.yaml`, then regenerate the global queue.
 
 ## 2. Loop 1 — BSDD (behavior)
 
 - Read the spec's user story (front matter `story`), business case, persona, flow, behaviors and examples, plus the linked events, rules, use cases, flows and the context's `behavior.md`.
-- If a behavior is unclear, contradicts a rule, or an example is missing: **stop**, write the gap as a question on the spec (`- [ ] … — answered by <who>`), set the spec back to `draft`, and tell the person. Do not guess.
 - `documentation` and `investigation` specs end after this loop: produce the doc change or the written finding, then go to step 5.
 
 ## 3. Loop 2 — ASDD (acceptance)
@@ -73,6 +71,5 @@ Once both reviews are accepted, the documentation must carry the new behavior. I
 
 - Copy the template; take the next `NNN` for the domain code (IDs never change or get reused); add the entry to `queue.yaml`; start at `draft` with `revision: 1`.
 - Put its user story in `story` (`US-<CODE>-<NNN>`, title, epic, feature) and in the domain's story map. Implementation specs need it to be `ready`.
-- A spec is `ready` only with Loop 1 and Loop 2 complete, a user story, no open question, and the owner team's agreement.
 - **Back-filling** existing behavior: write the spec `done`, point Loop 2 at the existing tests, tag those Robot scenarios. It is reviewed like any other spec (the reviewers confirm it matches what is built).
 - Check with the queue generator's `--check` mode (also run by the pre-commit hook where the project has one).

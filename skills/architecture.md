@@ -21,9 +21,6 @@
 
 ## Practices
 
-- **Testing:** **Unit** tests target configuration, **driver** and **driven** adapters, and **exceptional cases** only when they stay at adapter/config boundaries; paths **mirror `src`** under `tests/unit/` (or `test/unit/` on clients). **No** tests whose subject is domain entities, VOs, domain services, or use cases in isolation—use **use case tests** for that. Use case tests **invoke use case classes** with mocked/faked ports (see `.ai-config/skills/testing.md`). **Do not** relocate domain-only tests into the use-case folder as a stand-in. Add **use case tests** for corner cases to improve domain coverage—**not** unit tests against domain services.
-- Ports-first: design ports/contracts before adapters
-- Compose dependency wiring in composition roots only
 - Monorepo: packages per capability, lib, or domain context
 
 ## Layout

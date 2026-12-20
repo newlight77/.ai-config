@@ -2,12 +2,6 @@
 
 **When to use:** Running shell commands from an AI coding agent such as Cursor or Claude Code (Shell tool, spawned terminals, migration scripts, bulk file copies).
 
-## Python-first for repo scripts
-
-When adding utilities under `scripts/`, **prefer Python** (`python3 scripts/<name>.py`) over new Bash scripts. Shell is fine for thin Makefile glue, required executable hooks, or documented legacy helpers — see `.ai-config/skills/scripts.md`.
-
-Composer reminds agents via `post-tool.py` when a new `scripts/*.sh` file is written.
-
 ## Non-interactive copy (macOS)
 
 Many dev machines alias `cp` to `cp -i`. In that setup, `cp -f` **still** prompts `overwrite …? (y/n [n])` because the alias expands to `cp -i -f`.

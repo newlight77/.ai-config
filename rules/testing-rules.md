@@ -18,6 +18,9 @@ Suites are grouped in folders: `unit/`, `use_case/` (web: `use-case/`), `feature
 
 - Every context has unit, use case and feature tests.
 - Every `svc-*` and `app-*` also has sanity and contract tests, because it is a deployed, running service.
+- UI tests are for the frontend, where there are components or pages.
+- A change to a package that lacks a required suite adds it for the behavior it touches.
+- Rust (`backend-rust/`): feature tests are currently `tests/feature_*.rs` files.
 
 ## Coverage
 
@@ -73,3 +76,28 @@ snapshot.
 ## Robot end-to-end vocabulary
 
 **Rule 13.** **Robot E2E vocabulary**: Functional Robot suites under `testing/e2e/backend/` use **business-domain language** in test-case titles, `[Documentation]`, and keywords invoked from test cases (no URLs, HTTP codes, or wire-format jargon there). Technical calls belong in `libraries/ApiLibrary.py` and resource keyword bodies. See the Robot Framework E2E section in `.ai-config/skills/testing.md`.
+
+## Practices
+
+- **Web interactive surface hover:** assert panel/list CSS classes in UI/feature tests; do not add hover checks to Robot suites (see the project's design-system doc)
+- Exclude storybook/story files from coverage
+- Use fakes/mocks; avoid flaky external services
+- For analytics/tracking changes: unit-test adapter/config wiring where needed; assert product behavior in **use case tests** with mocked clients
+
+## Robot suites
+
+**Targets:** point suites at `local`, `dev` or `staging` of the product, never at production hosts or the production stage. A target guard (`libraries/target_guard.py`) and the test tool refuse a production target; do not work around them.
+
+- **Domain language in test suites (`*.robot` Test Cases and Settings)** – Use **only business / functional vocabulary**: actor intent, outcomes, and product terms. **Do not** put URLs, HTTP status codes, header names, JSON field names, OpenAPI, BFF, or wire-format acronyms in scenario titles, `[Documentation]`, or keyword names invoked from test cases.
+- **Domain-oriented keyword names in resource files** – Keywords exposed for test cases should read like capabilities or assertions in the product language (e.g. `User Requests Strategy Simulation For Symbol`, `Past Simulations Should Include The New Simulation`). Implementation may still call `ApiLibrary` and paths inside the keyword body; keep that detail out of the test-case layer.
+- **Technical vocabulary in libraries** – HTTP calls, status checks, JSON key access, and low-level assertions belong in `libraries/ApiLibrary.py` (and one library per separate service base URL, so keyword names do not clash in the same suite). Technical detail may also live in the *bodies* of resource keywords, not in test-case text.
+- **Resources per domain** – One resource file per context (`base.robot`, `authentication.robot`, …).
+- **Tests hit real services** – Validate end-to-end flows against running backends; tolerate optional dependencies where documented via `Pass Execution If` with **business** skip messages.
+- **Ephemeral test-data teardown** – Suites that create throwaway users register them during the test and clean them at **Test Teardown** through a shared teardown resource; registration happens immediately after signup so failed mid-test cases still clean up. The cleanup route is token-gated and disabled in production; seeded personas are never deleted. Make local skipping and strict CI failure switchable by environment variables.
+
+## Web Vitest (never)
+
+- `vitest.config.ts` or `vitest.sanity.config.ts` in new packages
+- Raw `<MemoryRouter>` / `<BrowserRouter>` in test files
+- One-off `future={{ v7_startTransition: true, … }}` on routers in individual tests
+- One-time migration scripts instead of scaffolding correctly up front

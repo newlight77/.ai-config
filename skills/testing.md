@@ -6,44 +6,10 @@
 
 ## Strategy
 
-- **Unit:** configuration, **driver** (inbound adapters), and **driven** (outbound adapters) only—**no** tests for `domain/` (entities, value objects, services, ports as types, or use case classes in isolation).
-- **Use case:** **invoke use case classes** (`execute` / `run` / etc.) with **faked or mocked ports**—this is how domain rules and orchestration are asserted. **Do not** treat the use-case suite as a place to “move” former domain unit tests; there must be **no** unit tests for the domain layer.
-- **Corner cases & domain coverage:** add **more use case tests** (additional scenarios, boundary conditions, failure paths) to raise coverage on domain behavior—**not** by adding unit tests against domain **services** or by moving files from `unit/` to `use_case/`.
-- **Feature:** cross-hexagon flow within a context (e.g. `tests/feature/` with real DB or HTTP stack as defined per package)
-- **UI:** component/page behavior (frontend only)
-- **Contract:** the routes a `svc-*` / `app-*` serves and calls, against reviewed snapshots
-- **Sanity:** app-level smoke flows (e.g. `backend/apps/<app>/tests/sanity/`); run via `make test-sanity` / `make test-sanity-package PACKAGE=...` from `backend/`
+Scope and suite folders: [`rules/testing-rules.md`](../rules/testing-rules.md).
+
+- **Sanity:** run via `make test-sanity` / `make test-sanity-package PACKAGE=...` from `backend/`
 - Robot Framework: end-to-end functional validation when user-facing behavior changes
-
-## Test suites and folders
-
-Each suite groups its tests in its own folder. Backend: under `tests/`. Web: under `test/`, where the use-case folder is `use-case/`.
-
-| Suite | Folder | Required for |
-|---|---|---|
-| Unit | `unit/` | every context, `svc-*`, `app-*` |
-| Use case | `use_case/` (web: `use-case/`) | every context, `svc-*`, `app-*` |
-| Feature | `feature/` | every context, `svc-*`, `app-*` |
-| UI | `ui/` | frontend only, where there are components or pages |
-| Sanity | `sanity/` | `svc-*`, `app-*` |
-| Contract | `contract/` | `svc-*`, `app-*` |
-
-- `svc-*` and `app-*` also need sanity and contract tests because they are deployed, running services.
-- **Contract:** what a service or app serves stays equal to its reviewed snapshot (`tests/contract/baselines/`), and every operation it calls on another service is served by that service's snapshot.
-- A change to a package that lacks a required suite adds it for the behavior it touches.
-- **Rust (`backend-rust/`):** feature tests are currently `tests/feature_*.rs` files (`shipdeck-rust-backend-skills.md`).
-
-## Coverage requirement
-
-Required suites and minimum coverage: [`rules/testing-rules.md`](../rules/testing-rules.md). A repository's own coverage rule overrides its values.
-
-## Unit test scope
-
-**Rules (mandatory):** [`rules/testing-rules.md`](../rules/testing-rules.md).
-
-## Use case test isolation
-
-**Rules (mandatory):** [`rules/testing-rules.md`](../rules/testing-rules.md).
 
 ## Layout (must mirror `src`)
 
@@ -52,29 +18,11 @@ Required suites and minimum coverage: [`rules/testing-rules.md`](../rules/testin
 - **Backend coverage scope:** unit runs omit `domain/use_cases`, `domain/use-cases`, and `domain/ports`; use-case runs omit `driver/` and `driven/`; feature and sanity measure the full tree. Config: `backend/scripts/coverage/*.ini`, applied by `make test-*` via `--cov-config`. Web/mobile use the same omit rules via `scripts/testing/coverage_scope/coverage_scope.py` (Vitest exclude + lcov filters).
 - Stack-specific roots (`tests/`, `test/`, `test/use-case` vs `test/use_case`) follow each package’s Makefile/CI; the **shape** under `unit/` still matches `src`.
 
-## Practices
-
-- Add appropriate tests per change (unit/use case/feature/UI/sanity/contract)
-- **`make test` / `test-*` / `format` / `format-*` / `lint` / `lint-*`:** print per-target and per-package durations via `scripts/make/make_time/make_time.py` (see `scripts/README.md` § Make target timing)
-- **Web interactive surface hover:** assert panel/list CSS classes in UI/feature tests; do not add hover checks to Robot suites (see the project's design-system doc)
-- Prefer **use case tests** for business corner cases; **do not** add domain coverage by unit-testing **services** in isolation
-- Exclude storybook/story files from coverage
-- Use fakes/mocks; avoid flaky external services
-- For analytics/tracking changes: unit-test adapter/config wiring where needed; assert product behavior in **use case tests** with mocked clients
-
 ## Robot Framework E2E (testing/e2e/backend/)
 
-**Targets:** point suites at `local`, `dev` or `staging` of the product, never at production hosts or the production stage. A target guard (`libraries/target_guard.py`) and the test tool refuse a production target; do not work around them.
+**Rules (mandatory):** [`rules/testing-rules.md`](../rules/testing-rules.md). Consult the scenario catalog (`docs/testing/Test-Scenarios.md`) first and add scenarios there before writing suites.
 
 **Index:** `testing/README.md` (Makefile entrypoints, link to `testing/e2e/backend/README.md`, vocabulary summary).
-
-1. **Consult the scenario catalog first** (`docs/testing/Test-Scenarios.md`) – add scenarios there before writing suites (user journeys and expected outcomes in plain language; scenario groups carry letter prefixes defined in the catalog).
-2. **Domain language in test suites (`*.robot` Test Cases and Settings)** – Use **only business / functional vocabulary**: actor intent, outcomes, and product terms. **Do not** put URLs, HTTP status codes, header names, JSON field names, OpenAPI, BFF, or wire-format acronyms in scenario titles, `[Documentation]`, or keyword names invoked from test cases.
-3. **Domain-oriented keyword names in resource files** – Keywords exposed for test cases should read like capabilities or assertions in the product language (e.g. `User Requests Strategy Simulation For Symbol`, `Past Simulations Should Include The New Simulation`). Implementation may still call `ApiLibrary` and paths inside the keyword body; keep that detail out of the test-case layer.
-4. **Technical vocabulary in libraries** – HTTP calls, status checks, JSON key access, and low-level assertions belong in `libraries/ApiLibrary.py` (and one library per separate service base URL, so keyword names do not clash in the same suite). Technical detail may also live in the *bodies* of resource keywords, not in test-case text.
-5. **Resources per domain** – One resource file per context (`base.robot`, `authentication.robot`, …).
-6. **Tests hit real services** – Validate end-to-end flows against running backends; tolerate optional dependencies where documented via `Pass Execution If` with **business** skip messages.
-7. **Ephemeral test-data teardown** – Suites that create throwaway users register them during the test and clean them at **Test Teardown** through a shared teardown resource; registration happens immediately after signup so failed mid-test cases still clean up. The cleanup route is token-gated and disabled in production; seeded personas are never deleted. Make local skipping and strict CI failure switchable by environment variables.
 
 ## Robot Framework E2E UI (testing/e2e/web/)
 
@@ -83,11 +31,10 @@ Required suites and minimum coverage: [`rules/testing-rules.md`](../rules/testin
 A **postToolUse** hook applies the same **business-domain vocabulary** rules to `testing/e2e/web/**/*.robot` as for backend API suites.
 
 1. **Mirror backend scenarios** — Each `functional-testing-*-api.robot` has a `functional-testing-*-ui.robot` counterpart; scaffold them with the project's scaffold script (preserve implemented cases without `todo` unless `--force`).
-2. **Domain language in test suites** — Same rules as API E2E: no URLs, HTTP codes, JSON field names, or wire jargon in scenario titles, `[Documentation]`, or keywords invoked from test cases.
-3. **Page resources** — `resources/pages/*.robot` hold selectors and navigation; name keywords in product language. Prefer stable `data-testid` on app flows as groups are implemented.
-4. **Hybrid setup** — `resources/api-setup.robot` may seed users or read state via the API when faster than pure UI; keep API detail out of test-case text.
-5. **Test-data teardown** — The UI teardown keyword clears ephemeral users through the shared teardown resource.
-6. **CI** — `robot --exclude todo`; remove `todo` and add `ui-ready` when a case is implemented and expected to pass.
+2. **Page resources** — `resources/pages/*.robot` hold selectors and navigation; name keywords in product language. Prefer stable `data-testid` on app flows as groups are implemented.
+3. **Hybrid setup** — `resources/api-setup.robot` may seed users or read state via the API when faster than pure UI; keep API detail out of test-case text.
+4. **Test-data teardown** — The UI teardown keyword clears ephemeral users through the shared teardown resource.
+5. **CI** — `robot --exclude todo`; remove `todo` and add `ui-ready` when a case is implemented and expected to pass.
 
 ## Web frontend Vitest conventions
 
@@ -125,13 +72,6 @@ Production apps opt into React Router v7 future flags on `BrowserRouter` (in the
 3. Keep other router imports (`Route`, `Routes`, hooks) from `react-router-dom` as needed.
 4. Shared render helpers (e.g. a `withRouter` helper) must wrap children with **`TestMemoryRouter`**, not `MemoryRouter`.
 
-**Anti-patterns (do not introduce):**
-
-- `vitest.config.ts` or `vitest.sanity.config.ts` in new packages
-- Raw `<MemoryRouter>` / `<BrowserRouter>` in test files
-- One-off `future={{ v7_startTransition: true, … }}` on routers in individual tests
-- One-time migration scripts instead of scaffolding correctly up front
-
 **Canonical `test/support/test-router.tsx`:**
 
 ```tsx
@@ -158,5 +98,3 @@ export function TestBrowserRouter(props: BrowserRouterProps) {
 ```
 
 **Import path:** from `test/<layer>/…/<file>.test.tsx`, import relatively (e.g. `../../../../../support/test-router` — one `../` per directory under `test/`, excluding the file itself).
-
-**Do not** add one-off `future={{ … }}` props on raw routers in individual tests; centralize in `test-router.tsx` so production and tests stay in sync.

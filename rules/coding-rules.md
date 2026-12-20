@@ -40,9 +40,7 @@ Skill: [`bug-finding.md`](../skills/bug-finding.md).
 - Do not open a PR unless highly confident the bug is real **and** the fix is correct **and** the user requested a PR/commit.
 - If no critical bug is found, post a short **"no critical bugs found"** summary with what was scanned. This is the expected outcome most of the time.
 
-## Observability, shell, lint, scripts and generated files
-
-**Rule 9.** **Observability**: Propagate identity and debug context across clients and BFF (`.ai-config/skills/observability.md`); structured logs at boundaries; no PII in telemetry.
+## Shell, lint, scripts and generated files
 
 **Rule 16.** **Agent shell (non-interactive)**: When the agent runs shell copies on macOS, use `/bin/cp -f` (not `cp -f`) to avoid `cp -i` overwrite prompts; agent terminals cannot accept interactive `y/n` input. See `.ai-config/skills/shell.md`.
 
@@ -54,3 +52,24 @@ Skill: [`bug-finding.md`](../skills/bug-finding.md).
 **Rule 20.** **Python-first scripts**: New repo utilities under `scripts/` should be Python (`python3 scripts/<domain>/<tool>/<tool>.py`, with a `README.md` in the tool folder) with tests in `scripts/tests/` when logic is non-trivial. Shell is acceptable only for thin Makefile glue, required executable hooks, or documented legacy helpers. See `.ai-config/skills/scripts.md`.
 
 **Rule 21.** **Build-time generated files are never committed**: Anything a build step generates or copies from a monorepo original is a *transient build material* — produced during the build, baked into the image, and not needed afterwards. Untrack it (`git rm --cached`) and add it to `.gitignore`; never commit the refreshed copy; edit the original, never the copy. **Distinguish this from committed generated artifacts** — files a manual `make` target produces that are *inputs* to a build (for example an architecture map JSON or a releases timeline). Those stay tracked because the build copies them in rather than producing them, and CI guards their freshness with a `--check` mode. The test is whether the build produces the file or consumes it. See `.ai-config/skills/scripts.md`; the documentation bundle is the reference case (`shipdeck/.ai-config/skills/shipdeck-documentation-tube-skills.md`).
+
+## Scripts
+
+- **Layout:** one folder per tool, **`scripts/<domain>/<tool>/<tool>.py`**, with a `README.md` beside it (purpose, pre-requisites, usage, impacts). Group tools by domain (for example `architecture`, `backend`, `ci`, `deploy`, `docs`, `git`, `make`, `testing`); add a domain only when none fits. A tool that imports another adds that tool's folder to `sys.path` explicitly.
+- **Default:** implement new repo utilities as **`python3 scripts/<domain>/<tool>/<tool>.py`** (stdlib when possible; match the patterns of the existing tools).
+- **Shell exceptions:** thin Makefile glue, hooks that must be executable shell, platform-specific one-liners, or documented legacy helpers — do not rewrite those without a concrete need.
+- **Tests:** add `scripts/tests/test_<name>.py` (unittest) for non-trivial script logic. Doc generators may keep tests in `scripts/docs/tests/`.
+- **Docs:** add or update the tool's `README.md` and its row in `scripts/README.md` when adding a script or changing CLI subcommands.
+
+## Make target behaviour
+
+- `install`: idempotent; safe to re-run. No side effects beyond the local virtualenv / `node_modules`.
+- `build`: produces deterministic artefacts; does not start a server; does not touch the database.
+- `run`: uses `.env.<kind>.<component>.local.env` when present, falls back to `.template.env`. Never used in CI.
+- `test`: tests never write to production or staging; they never depend on the cluster being up. The `test` aggregate must be safe to run on CI without extra setup beyond `install`.
+- `seed`: reads credentials from `seed.<seed-<namespace>|seed-<component>>.<namespace>.env`; must be idempotent or provide a matching `*-clear` target. Never seeds `prod` without explicit opt-in (`CONFIRM_PROD=true`).
+- `format`: `format` modifies files; `format-check` exits non-zero if anything would change. CI always calls `format-check`.
+- `lint`: `lint` must be zero-exit on a clean tree. `lint-fix` is local-only; CI calls `lint` without fix.
+- `migrate`: never run against `prod` without a backup checkpoint. Migration targets read the DB URL from the env file for the active namespace.
+- `docker`: `docker-up` uses the default `docker-compose.yml`; e2e variants use `docker-compose.e2e.yml`. CI uses `docker-compose.e2e.ci.yml` (no host-mount volumes, amd64 pinned).
+- `clean`: `clean` must never touch source files or `.env` files.

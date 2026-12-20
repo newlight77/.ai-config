@@ -30,6 +30,7 @@ Non-authoritative docs reference the authoritative architecture and testing sour
 
 ## Robot Framework E2E and functional scenarios
 
+Vocabulary rules: [`rules/testing-rules.md`](../rules/testing-rules.md).
+
 - **Scenario source of truth:** add or update user-centric flows in `docs/testing/Test-Scenarios.md` before (or alongside) Robot suites under `testing/e2e/backend/`.
 - **README hierarchy:** `testing/README.md` (index + conventions) → `testing/e2e/backend/README.md` (commands, tags, vocabulary tables). The root `README.md` links to these under **Functional E2E Testing**.
-- **Vocabulary:** functional Robot test cases use **business-domain language** only in titles and documentation; technical HTTP/JSON details belong in `libraries/ApiLibrary.py` and resource keyword bodies. See the Robot Framework E2E section in `testing.md`.
