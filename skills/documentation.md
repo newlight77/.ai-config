@@ -10,7 +10,6 @@
 - Document breaking changes, deprecations and user-facing changelog entries when shipping behavior or contract changes
 - Maintain component docs (Storybook/Widgetbook)
 - When design-system behavior changes (hover rules, tokens, placement), update the design-system doc, `design-system.md` and the stylesheet that implements it together
-- When mobile screens or widgets move between the app shell and domain contexts, or shell widgets are promoted to `core-ui`, update the architecture doc (§ Frontend mobile — app shell and placement), the design-system doc (§ Mobile shell molecules) and `mobile.md`
 - Keep README and `.ai-config` rules/skills/workflow (and hooks, if policy changes) aligned when processes or architecture change
 - When adding repo utilities under `scripts/`, update `scripts/README.md` and `scripts.md` (Python-first policy)
 

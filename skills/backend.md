@@ -12,7 +12,7 @@
 
 ## Code Standards
 
-**Rules (mandatory):** [`rules/coding-rules.md`](../rules/coding-rules.md).
+**Rules (mandatory):** [`rules/backend-rules.md`](../rules/backend-rules.md).
 
 ## Lint before finishing (mandatory)
 

@@ -51,7 +51,6 @@ Use-case tests exercise the **real** use-case class and substitute **all ports**
 
 - **Backend:** Fakes in `tests/use_case/conftest.py`; **pytest fixtures** inject them (per-test scope); optional `@pytest.mark.use_case` in some `pytest.ini` files.
 - **Web:** `test/use-case/` with Vitest; fake repositories or mocked ports.
-- **Mobile:** `test/use_case/` with Dart fakes or mocks; no real Dio / platform storage in that suite.
 
 ## Feature test scope
 

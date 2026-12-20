@@ -9,7 +9,7 @@
 ## Correlation and identity
 
 - Authenticate every call (`Authorization: Bearer …`); the BFF resolves the caller from it.
-- Generate a **client request id** (UUID) per outbound API call and send it as **`x-request-id`** (or the agreed `x-correlation-id`) from every client (Axios, Dio, …).
+- Generate a **client request id** (UUID) per outbound API call and send it as **`x-request-id`** (or the agreed `x-correlation-id`) from every client.
 - Log that id in BFF handlers and middleware; add it to event `properties` when adding new events.
 - Until a single id is propagated across all layers, chain flows with **timestamp + user + path + duration** from the request log line and matching client logs.
 - Derive a `distinct_id` for tracking from `x-user-id`, then `x-request-id`, then the client IP; never log the raw IP.
@@ -22,10 +22,10 @@
 - **Server telemetry:** OpenTelemetry configured once at application start; LLM spans log model, token counts and timing, never prompts. JSON lines when `LOG_FORMAT=json` or the environment is staging/preview/production; OTLP export is optional.
 - **Feature flags:** routes that roll out by percentage resolve `distinct_id` from the same headers.
 
-## Web and mobile
+## Web
 
-- **HTTP client:** auth refresh interceptors, plus a request interceptor that adds the request id. Mobile may add a logging interceptor (method, URI, redacted headers) enabled with a `Logger` for dev diagnostics only.
-- **Telemetry:** a first-party tracking client posting to the BFF, gated by feature flags and the user's consent; web and mobile use the same request id once standardized.
+- **HTTP client:** auth refresh interceptors, plus a request interceptor that adds the request id.
+- **Telemetry:** a first-party tracking client posting to the BFF, gated by feature flags and the user's consent.
 - **Debug options** stay off outside dev; never log secrets.
 
 ## Analytics

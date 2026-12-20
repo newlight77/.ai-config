@@ -20,7 +20,7 @@ Shared workflow for AI coding assistants (Cursor, Claude Code, and similar) in e
 
 ## During Implementation
 
-- **Composer hooks** — Hooks registered in `.cursor/hooks.json` (Claude Code: `.claude/settings.json`) inject policy at **session start** (architecture, testing layers, Robot vocabulary, evidence checkpoints, **commit message convention**) and remind about **business-domain Robot** wording after **Write** to `testing/e2e/backend/**/*.robot`. After **Write/StrReplace** of backend, web, or mobile source files, hooks **track affected packages for lint**; the **stop** hook lists `make lint-package` commands to run before ending the turn. See `.ai-config/skills/backend.md`, `web.md`, and `mobile.md` § Lint before finishing.
+- **Composer hooks** — Hooks registered in `.cursor/hooks.json` (Claude Code: `.claude/settings.json`) inject policy at **session start** (architecture, testing layers, Robot vocabulary, evidence checkpoints, **commit message convention**) and remind about **business-domain Robot** wording after **Write** to `testing/e2e/backend/**/*.robot`. After **Write/StrReplace** of backend or web source files, hooks **track affected packages for lint**; the **stop** hook lists `make lint-package` commands to run before ending the turn. See `.ai-config/skills/backend.md`, `web.md`, and `mobile.md` § Lint before finishing.
 - **Minimal diffs** — Focused changes; avoid unrelated refactors
 - **Subagents** — Offload exploration or parallel analysis via subagents when helpful
 - **Verify before done** — Run tests, check logs; prove it works
@@ -30,7 +30,7 @@ Shared workflow for AI coding assistants (Cursor, Claude Code, and similar) in e
 ## Before Commit
 
 - **Evidence Template** — Complete per change (`.ai-config/skills/evidence.md`)
-- **Commit messages** — Conventional Commits + domain scope: `type(domain/context)/area: summary`, then body after a blank line (`area` is defined by the project; Kapita: `backend` | `web` | `mobile` | `testing` | `docs` | `cursor`). Small atomic commits per repository and per step; no push unless asked. Spec and examples: `.ai-config/hooks/session-context.md` § Commit messages.
+- **Commit messages** — Conventional Commits + domain scope: `type(domain/context)/area: summary`, then body after a blank line (`area` is defined by the project; Kapita: `backend` | `web` | `testing` | `docs` | `cursor`). Small atomic commits per repository and per step; no push unless asked. Spec and examples: `.ai-config/hooks/session-context.md` § Commit messages.
 - **Checkpoints** — Run `make build`, `make test-*`, `make format`, `make lint`, `make test-regression`
 - **Robot E2E** — When adding or changing `testing/e2e/backend/*.robot`, follow `.ai-config/skills/testing.md`: business vocabulary in test cases and scenario docs; technical terms only in libraries and resource keyword implementations.
 - **Fail-safe** — If constraints cannot be met, stop and ask for guidance

@@ -15,7 +15,7 @@ Rule of thumb: if it would still be true for a project that is not Kapita and is
 ```
 .ai-config/
 ├── rules/generic-rules.md        core rules and the index of the rule groups
-├── rules/<group>-rules.md        process, architecture, testing, coding, frontend, operations
+├── rules/<group>-rules.md        process, architecture, testing, backend, coding, frontend, operations
 ├── workflow.md                   Ask → Plan → Agent, evidence, checkpoints, definition of done
 ├── canonical.md                  conflict resolution order across the layers
 ├── skills/                       generic-skills.md (index) + one file per topic

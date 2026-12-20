@@ -15,7 +15,7 @@ Scope and suite folders: [`rules/testing-rules.md`](../rules/testing-rules.md).
 
 - Under `tests/unit/` (or `test/unit/`), **mirror** the same relative paths as production code: `driver/`, `driven/`, config, and shared non-domain libs as applicable.
 - **Example (backend):** implementation `src/.../driven/spi/user/user_repository.py` → tests `tests/unit/driven/spi/user/test_user_repository.py` (not `tests/unit/domain/...`).
-- **Backend coverage scope:** unit runs omit `domain/use_cases`, `domain/use-cases`, and `domain/ports`; use-case runs omit `driver/` and `driven/`; feature and sanity measure the full tree. Config: `backend/scripts/coverage/*.ini`, applied by `make test-*` via `--cov-config`. Web/mobile use the same omit rules via `scripts/testing/coverage_scope/coverage_scope.py` (Vitest exclude + lcov filters).
+- **Backend coverage scope:** unit runs omit `domain/use_cases`, `domain/use-cases`, and `domain/ports`; use-case runs omit `driver/` and `driven/`; feature and sanity measure the full tree. Config: `backend/scripts/coverage/*.ini`, applied by `make test-*` via `--cov-config`. Web uses the same omit rules via `scripts/testing/coverage_scope/coverage_scope.py` (Vitest exclude + lcov filters).
 - Stack-specific roots (`tests/`, `test/`, `test/use-case` vs `test/use_case`) follow each package’s Makefile/CI; the **shape** under `unit/` still matches `src`.
 
 ## Robot Framework E2E (testing/e2e/backend/)

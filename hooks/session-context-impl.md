@@ -25,8 +25,7 @@
 
 - **Backend `.py`:** `make -C backend lint-package PACKAGE=… MYPY_PACKAGE=…` (or `poetry run ruff check` for `scripts/`); fix all ruff/mypy errors before ending the turn.
 - **Web `.ts`/`.tsx`/`.css`:** `make -C frontend-web lint-package PACKAGE=…`; `pnpm run type-check` when TS changed; `pnpm run build` when Tailwind `@apply` CSS changed.
-- **Mobile `.dart`:** `make -C frontend-mobile lint-package PACKAGE=…`; fix all `flutter analyze` issues.
-- Checklists: `backend.md`, `web.md`, `mobile.md` § Lint before finishing.
+- Checklists: `backend.md`, `web.md` § Lint before finishing.
 
 ## Observability
 

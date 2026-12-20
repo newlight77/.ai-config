@@ -2,15 +2,6 @@
 
 **Mandatory** for every repository of the workspace (generic rule 26). Read the section of the area you change; the skill named in it says how.
 
-## Backend code
-
-Skill: [`backend.md`](../skills/backend.md).
-
-- Use existing domain/use-case/adapter folder conventions; maintain context boundaries
-- Explicit error types at boundaries; do not leak internal errors to API/UI
-- Retry/timeout policies in adapters where required
-- Consistent response envelopes for success/error; document contract changes in docs/api
-
 ## Makefile
 
 Skill: [`makefile.md`](../skills/makefile.md).
@@ -44,10 +35,8 @@ Skill: [`bug-finding.md`](../skills/bug-finding.md).
 
 **Rule 16.** **Agent shell (non-interactive)**: When the agent runs shell copies on macOS, use `/bin/cp -f` (not `cp -f`) to avoid `cp -i` overwrite prompts; agent terminals cannot accept interactive `y/n` input. See `.ai-config/skills/shell.md`.
 
-**Rules 17–19. Lint before finishing.** Fix every error before ending the turn or committing:
-- **Backend** (17; Python in `src/`, tests or `scripts/`): package lint, ruff and mypy. Hooks track the touched packages (`backend.md` § *Lint before finishing*).
+**Rule 18. Lint before finishing** (web; backend: rule 17 in `backend-rules.md`). Fix every error before ending the turn or committing:
 - **Web** (18; `.ts`, `.tsx`, `.css`, tests): `make -C frontend-web lint-package PACKAGE=…`; `type-check` when TypeScript changed; verify the app build when Tailwind `@apply` CSS changed (`web.md`).
-- **Mobile** (19; Dart): `make -C frontend-mobile lint-package PACKAGE=…` (`flutter analyze`; `mobile.md`).
 
 **Rule 20.** **Python-first scripts**: New repo utilities under `scripts/` should be Python (`python3 scripts/<domain>/<tool>/<tool>.py`, with a `README.md` in the tool folder) with tests in `scripts/tests/` when logic is non-trivial. Shell is acceptable only for thin Makefile glue, required executable hooks, or documented legacy helpers. See `.ai-config/skills/scripts.md`.
 

@@ -20,8 +20,7 @@
 | Method: triple loop (BSDD, ASDD, TDD), picking and delivering a spec | spec, SDD, BSDD, ASDD, triple loop, queue, story | `spec-driven.md` |
 | Backend (Python, FastAPI, DB) | python, fastapi, sqlalchemy, poetry, ruff, mypy, migration, bff, endpoint | `backend.md` |
 | Frontend web (React, TS, Tailwind) | react, tsx, tailwind, vite, vitest, eslint, pnpm | `web.md` |
-| Frontend mobile (Flutter, Dart) | flutter, dart, widget, analyze | `mobile.md` |
-| **Lint before finish** (backend ruff/mypy, web eslint/type-check/build, mobile analyze) | lint, type-check, ruff, mypy, eslint, analyze, before finishing | `backend.md`, `web.md`, `mobile.md` § Lint before finishing; enforced by `.ai-config/hooks/post-tool.py` + `stop-lint-reminder.py` |
+| **Lint before finish** (backend ruff/mypy, web eslint/type-check/build) | lint, type-check, ruff, mypy, eslint, before finishing | `backend.md`, `web.md` § Lint before finishing; enforced by `.ai-config/hooks/post-tool.py` + `stop-lint-reminder.py` |
 | UI components, design tokens, styling, harmonising pages | design system, token, style, css, harmonise, page, banner, button | `design-system.md` |
 | **Figma design** (wireframes, mockups, FigJam flows, Figma MCP, Code Connect, design-to-code) | figma, figjam, mockup, wireframe, code connect, design-to-code | `figma-design.md` |
 | **React component design** (props/variants, composition, a11y, stories, Figma → React) | component props, variants, composition, a11y, storybook | `react-design.md` |

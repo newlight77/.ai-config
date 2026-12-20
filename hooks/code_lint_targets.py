@@ -124,23 +124,6 @@ def _web_target(prefix: str, rel: str) -> LintTarget | None:
     )
 
 
-def _mobile_target(prefix: str, rel: str) -> LintTarget | None:
-    if not rel.endswith(".dart"):
-        return None
-
-    package_path = _monorepo_package(rel.split("/"))
-    if package_path is None:
-        return None
-
-    return LintTarget(
-        stack="mobile",
-        key=f"{prefix}{package_path}",
-        label=package_path.rsplit("/", maxsplit=1)[-1],
-        package=package_path,
-        cmd=f"make -C {prefix}frontend-mobile lint-package PACKAGE={package_path}",
-    )
-
-
 def _rust_target(workspace: str) -> Callable[[str, str], "LintTarget | None"]:
     """A Cargo workspace linted from the repository root: the package is the folder that holds `src/` or `tests/`."""
 
@@ -182,15 +165,10 @@ def resolve_web_lint_target(path: str) -> LintTarget | None:
     return _first_target(path, "frontend-web", _web_target)
 
 
-def resolve_mobile_lint_target(path: str) -> LintTarget | None:
-    return _first_target(path, "frontend-mobile", _mobile_target)
-
-
 def resolve_lint_target(path: str) -> LintTarget | None:
     for resolver in (
         resolve_backend_lint_target,
         resolve_web_lint_target,
-        resolve_mobile_lint_target,
         resolve_rust_lint_target,
     ):
         target = resolver(path)

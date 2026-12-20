@@ -31,7 +31,7 @@ Cluster access is SSH-key only. Shell commands that use SSH, Docker, or gpg agai
 ## Bulk copy loops (example)
 
 ```bash
-for f in $(find test/unit/… -name '*_test.dart'); do
+for f in $(find test/unit/… -name '*_test.py'); do
   rel="${f#test/unit/}"
   dest="test/feature/$rel"
   mkdir -p "$(dirname "$dest")"

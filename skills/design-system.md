@@ -34,21 +34,6 @@ Full spec: the project's `docs/architecture/2.design-system.md` § Interactive s
 
 **Rules (mandatory):** [`rules/frontend-rules.md`](../rules/frontend-rules.md).
 
-## Mobile shell molecules (generic)
-
-Location: `frontend-mobile/packages/core/lib/core-ui/lib/components/molecules/`. Catalog: `docs/architecture/2.design-system.md` § Mobile shell molecules; app shell and routes: `docs/architecture/1.atomic-hexagonal-architecture.md` § Frontend mobile — app shell and placement.
-
-| Widget | Purpose |
-|--------|---------|
-| `PageActionGroup` | Header / app-bar action group spacing |
-| `IconToolbar`, `ToolbarIconButton`, `ToolbarDivider` | Pill toolbar; domain passes icons and `onPressed` |
-| `DialogActionRow` | Dialog footer actions (primary, secondary, destructive) |
-| `ConfirmDialog`, `ActionDialog` | Confirmation and outcome dialogs |
-| `CardSection`, `PanelSection` | Card shell with title, optional trailing, child body |
-| `FilterSection`, `FilterDialogShell` | Filter dialog layout; domain owns field widgets |
-
-**Do not** put route names, account IDs, product copy, or repository calls inside these widgets — pass via constructor parameters and callbacks only.
-
 ## Harmonising new web pages, banners, and buttons
 
 **When to apply:** Adding or changing a routed page, info/config banner, toolbar, or action buttons in `frontend-web`. Read this section before shipping UI so new surfaces match existing pages of the project (exemplars in its design-system skill).

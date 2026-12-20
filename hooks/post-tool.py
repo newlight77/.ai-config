@@ -2,7 +2,7 @@
 """postToolUse (Write|StrReplace|Edit): one process for the file-type nudges and the lint tracking.
 
 - Write only: Robot E2E vocabulary, frontend small-component habit, Python-first `scripts/`.
-- Write|StrReplace|Edit: track backend/web/mobile packages that need lint.
+- Write|StrReplace|Edit: track backend/web packages that need lint.
 """
 from __future__ import annotations
 
@@ -18,7 +18,6 @@ from code_lint_targets import resolve_lint_target, track_target, write_path  # n
 _STACK_SKILL = {
     "backend": ".ai-config/skills/backend.md § Lint before finishing",
     "web": ".ai-config/skills/web.md § Lint before finishing",
-    "mobile": ".ai-config/skills/mobile.md § Lint before finishing",
 }
 
 _SCRIPT_EXEMPT = ("/install-git-hooks.sh", "/merge-git.sh")
@@ -44,11 +43,10 @@ def _is_page_or_banner_surface(norm: str) -> bool:
 
 def _frontend(norm: str) -> str | None:
     in_web = "/frontend-web/" in norm and norm.endswith((".ts", ".tsx", ".css"))
-    in_mobile = "/frontend-mobile/" in norm and norm.endswith(".dart")
-    if not (in_web or in_mobile):
+    if not in_web:
         return None
     msg = (
-        "Frontend refactor habit (web + mobile): keep components/widgets small and composable; extract "
+        "Frontend refactor habit (web): keep components small and composable; extract "
         "reusable UI, move orchestration into hooks/use-cases, use explicit typed props/contracts."
     )
     if _is_page_or_banner_surface(norm):

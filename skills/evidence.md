@@ -15,7 +15,7 @@
 
 ## Commit message (required shape)
 
-**Subject:** `type(domain/context)/area: imperative summary`: Conventional Commit **type**; **domain/context** in parentheses (e.g. `<domain>/<context>`); **area** after `/`, one of the values the project defines; then **`:`** and a concise summary. Kapita's areas: `backend`, `web`, `mobile`, `testing`, `docs`, `cursor`. For **docs-only** commits under `docs/`, the shorter `docs(domain/context): summary` without `/docs` is acceptable.
+**Subject:** `type(domain/context)/area: imperative summary`: Conventional Commit **type**; **domain/context** in parentheses (e.g. `<domain>/<context>`); **area** after `/`, one of the values the project defines; then **`:`** and a concise summary. Kapita's areas: `backend`, `web`, `testing`, `docs`, `cursor`. For **docs-only** commits under `docs/`, the shorter `docs(domain/context): summary` without `/docs` is acceptable.
 
 **Body:** blank line after the subject, then bullets or short paragraphs (what/why, pointers to tests or rollback). Examples: `.ai-config/hooks/session-context.md` § Commit messages.
 

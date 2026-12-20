@@ -16,7 +16,7 @@ _IMPLEMENTATION = re.compile(
     r"\b(implement\w*|add(?:ing)?|creat\w+|fix\w*|bug|refactor\w*|rewrit\w+|writ(?:e|ing)|edit\w*|"
     r"chang\w+|updat\w+|remov\w+|renam\w+|extract\w*|migrat\w+|scaffold\w*|"
     r"tests?|robot|e2e|lint\w*|format|endpoint|component|page|hook|hexagon\w*|use[- ]case|"
-    r"adapter|port|feature|code|backend|frontend|mobile|web|commit)\b",
+    r"adapter|port|feature|code|backend|frontend|web|commit)\b",
     re.IGNORECASE,
 )
 

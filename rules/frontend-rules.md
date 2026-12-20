@@ -12,7 +12,6 @@ Skill: [`design-system.md`](../skills/design-system.md).
 - **Interactive surface hover (web):** three mandatory rules for panels/cards and list rows (see *Interactive surface hover* below); implement via the shared utility stylesheet and the project's panel / opt-out / list-item classes
 - Always check `core-ui` before creating new UI; reuse via props/variants and composition
 - When a web `core-ui` component is added, export it from the appropriate barrel, add its CSS to `src/styles/index.css`, and add UI tests.
-- When a mobile design-system/core-ui widget is added, export it through the package’s public barrel, use `AppPalette`/theme values, and add widget tests.
 
 ## Figma
 
@@ -23,13 +22,17 @@ Skill: [`figma-design.md`](../skills/figma-design.md).
 - Build incrementally, one screen or section at a time, and verify each.
 - Implementing from Figma: fetch design context for the exact node, then translate to `core-ui` components and tokens, not pixel-copied CSS (see `react-design.md`).
 
+## Stack
+
+- **V1:** React and TypeScript in `frontend-web/`; the backend is Python with Poetry.
+- **V2:** Rust for both, `frontend-rust/` (Dioxus) and `backend-rust/`.
+
 ## Design system and placement
 
 **Rule 7.** **Design system check**: For frontend changes, respect design system (`.ai-config/skills/design-system.md`); use `react-design.md` for component design and `figma-design.md` for design/Figma work.
 
-**Rules 14–15. Placement and decomposition** (web and mobile; levels and containers: `architecture-rules.md` F1–F5):
-- Feature objects, views and pages stay in their domain or capability context (`presentation/featured`, `components`, `pages`, …). Generic atomic UI belongs in `frontend-web/packages/core/lib/core-ui` or `frontend-mobile/packages/core/lib/core-ui`, with token-based styles and tests.
-- `frontend-mobile/apps/app-mobile` only routes and composes (thin screen re-exports): `docs/architecture/1.atomic-hexagonal-architecture.md`.
+**Rules 14–15. Placement and decomposition** (levels and containers: `architecture-rules.md` F1–F5):
+- Feature objects, views and pages stay in their domain or capability context (`presentation/featured`, `components`, `pages`, …). Generic atomic UI belongs in `frontend-web/packages/core/lib/core-ui`, with token-based styles and tests.
 - Split a large or reusable component or widget before adding behavior; extract reusable logic to hooks, helpers or use cases.
 
 ## Styling
@@ -39,7 +42,6 @@ Skill: [`figma-design.md`](../skills/figma-design.md).
 - Generic components: own classNames; featured components override via their CSS file—not multiple classNames in TSX
 - Never hardcode colors, spacing, or typography; use design tokens
   - Web: Tailwind utilities backed by CSS variables (`bg-background`, `text-text-secondary`)
-  - Mobile: `AppPalette.*` and theme values
 
 ## Generic and feature UI
 
@@ -65,11 +67,3 @@ Skill: [`figma-design.md`](../skills/figma-design.md).
 
 - Semantic elements first (`button`, `nav`, headings in order); ARIA only to fill gaps.
 - Visible focus, keyboard operability, labels for icon-only controls, WCAG 2.1 AA contrast.
-
-## Flutter
-
-- Prefer `StatelessWidget` / `ConsumerWidget`; push state to `ConsumerStatefulWidget` or notifiers only when needed.
-- Extract repeated subtrees as top-level widgets with `const` constructors; generic → `core-ui`, domain → context `presentation/`.
-- Keep `CustomPainter` and overlays in `feature/`; parents handle layout and `RepaintBoundary`.
-- Split huge `State` classes with mixins or `part` files only when navigation improves; prefer small collaborators under `presentation/`.
-- Required constructor args and `@immutable` widgets over deep `Map` payloads.

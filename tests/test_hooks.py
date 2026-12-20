@@ -69,16 +69,6 @@ class ResolveLintTargetTest(unittest.TestCase):
             "make -C kapita/frontend-web lint-package PACKAGE=packages/core/lib/core-ui",
         )
 
-    def test_mobile_package(self) -> None:
-        target = resolve_lint_target(
-            "kapita/frontend-mobile/apps/app-mobile/lib/main.dart"
-        )
-        self.assertEqual(target.stack, "mobile")
-        self.assertEqual(
-            target.cmd,
-            "make -C kapita/frontend-mobile lint-package PACKAGE=apps/app-mobile",
-        )
-
     def test_rust_package_is_linted_from_the_repository_root(self) -> None:
         target = resolve_lint_target("shipdeck/backend-rust/apps/svc-x/src/lib.rs")
         self.assertEqual("rust", target.stack)

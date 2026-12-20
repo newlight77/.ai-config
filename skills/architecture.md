@@ -78,32 +78,6 @@ organisms/   # larger reusable sections
 templates/   # layout-level reusable structures
 ```
 
-## Structure (Frontend Mobile)
-
-```
-frontend-mobile/.../domains/<domain>/<context>/hexagons/<context>/
-  domain/     # use cases + ports (Dart)
-  driver/     # UI drivers (providers/modules)
-  driven/     # adapters (API clients, storage)
-  presentation/
-    pages/       # routed screens/pages for this context
-    featured/    # context-specific feature objects/views/widgets
-    components/  # context-specific widgets only
-  tests/
-```
-
-Generic reusable mobile UI goes in the mobile design-system/core-ui package following atomic design:
-
-```
-frontend-mobile/packages/core/lib/core-ui/lib/components/
-  atoms/       # smallest reusable widgets
-  molecules/   # composed reusable controls (incl. shell molecules: IconToolbar, CardSection, …)
-  organisms/   # larger reusable sections
-  templates/   # layout-level reusable structures
-```
-
-**Mobile app shell:** `frontend-mobile/apps/app-mobile` wires routes and providers; domain screens live in context packages. See `docs/architecture/1.atomic-hexagonal-architecture.md` § Frontend mobile — app shell and placement. Flutter habits: `.ai-config/skills/mobile.md`.
-
 ## External PSPs (payments example)
 
 For **third-party checkout** (e.g. Stripe Hosted Checkout), keep card data and provider SDK calls in **driven** adapters only:
@@ -111,4 +85,4 @@ For **third-party checkout** (e.g. Stripe Hosted Checkout), keep card data and p
 - **Port** in domain (e.g. `CheckoutSessionProvider`): create session, parse/verify webhooks.
 - **Adapter** under `driven/spi/<provider>/`: REST/SDK calls, webhook signature verification.
 - **BFF**: authenticated routes for session creation; **webhook route** uses raw body + provider signature header (no user JWT).
-- **Cross-stack:** same BFF contract for web and mobile HTTP clients; document the provider flow in the owning context's README.
+- **Cross-stack:** same BFF contract for every HTTP client of the product; document the provider flow in the owning context's README.

@@ -14,14 +14,12 @@ from code_lint_targets import clear_state, load_state  # noqa: E402
 _STACK_HEADING = {
     "backend": "Backend (ruff + mypy per package)",
     "web": "Web (eslint; add type-check / app build when TS or CSS @apply changed)",
-    "mobile": "Mobile (flutter analyze per package)",
     "rust": "Rust (clippy and rustfmt per package)",
 }
 
 _STACK_SKILL = {
     "backend": ".ai-config/skills/backend.md § Lint before finishing",
     "web": ".ai-config/skills/web.md § Lint before finishing",
-    "mobile": ".ai-config/skills/mobile.md § Lint before finishing",
 }
 
 
@@ -45,7 +43,7 @@ def main() -> None:
     lines = [
         "Before ending this task, run lint on every package you edited and fix all errors:"
     ]
-    for stack in ("backend", "web", "mobile", "rust"):
+    for stack in ("backend", "web", "rust"):
         items = by_stack.get(stack)
         if not items:
             continue
@@ -66,7 +64,6 @@ def main() -> None:
             "Policy: `.ai-config/rules/generic-rules.md` (lint before finish). "
             f"Backend: {_STACK_SKILL['backend']}. "
             f"Web: {_STACK_SKILL['web']}. "
-            f"Mobile: {_STACK_SKILL['mobile']}. "
             "Rust: the repository's V2 skills.",
         ]
     )

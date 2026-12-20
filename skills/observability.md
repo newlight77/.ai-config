@@ -1,11 +1,11 @@
 # Observability Skills
 
-**When to use:** Logging, tracing, correlation across web, mobile and backend; debugging end-to-end flows; telemetry changes.
+**When to use:** Logging, tracing, correlation across web and backend; debugging end-to-end flows; telemetry changes.
 
 ## End-to-end request flow (mental model)
 
 ```
-Browser / mobile app
+Browser
   → HTTP client → BFF (backend-for-frontend)
       → domain use cases → driven adapters (DB, external APIs)
   → Response
@@ -15,7 +15,7 @@ Parallel telemetry:
   → stdout JSON logs → log shipper → log store
 ```
 
-**To debug a user journey:** align **time window**, **user identity** (pseudonymous id or `x-user-id`) and **path** across browser devtools, mobile logs, BFF logs and the log store.
+**To debug a user journey:** align **time window**, **user identity** (pseudonymous id or `x-user-id`) and **path** across browser devtools, BFF logs and the log store.
 
 ## Correlation and identity
 
@@ -25,7 +25,7 @@ Parallel telemetry:
 
 **Rules (mandatory):** [`rules/observability-rules.md`](../rules/observability-rules.md).
 
-## Frontend web and mobile
+## Frontend web
 
 **Rules (mandatory):** [`rules/observability-rules.md`](../rules/observability-rules.md).
 
