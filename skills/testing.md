@@ -2,7 +2,7 @@
 
 **When to use:** Adding/updating tests, coverage, Robot Framework, CI test workflows.
 
-**Entry point:** the workspace `AGENTS.md`. Strategy source of truth: the project's `docs/testing/Testing-Strategy.md` (see [`canonical.md`](../canonical.md)). **Coverage requirement:** generic rule 24, overridden by the coverage rule of the repository (`kapita-rules.md` rule 12, `shipdeck-rules.md` rule 16); how it is measured and enforced: the project's `docs/testing/Coverage-Thresholds.md` where it exists (lcov filters, `COVERAGE_ENFORCE`). Project-specific suites and scenario catalogs live in the project's own testing skill (Kapita: `kapita-testing.md`). Tool-side testing (functional-test catalog, stages): see the Shipdeck test tube skill (`enabler-test-tube-skills.md`).
+**Entry point:** the workspace `AGENTS.md`. Strategy source of truth: the project's `docs/testing/Testing-Strategy.md` (see [`canonical.md`](../canonical.md)). **Coverage requirement:** [`rules/testing-rules.md`](../rules/testing-rules.md), overridden by the coverage rule of the repository (`kapita-rules.md` rule 12, `shipdeck-rules.md` rule 16); how it is measured and enforced: the project's `docs/testing/Coverage-Thresholds.md` where it exists (lcov filters, `COVERAGE_ENFORCE`). Project-specific suites and scenario catalogs live in the project's own testing skill (Kapita: `kapita-testing.md`). Tool-side testing (functional-test catalog, stages): see the Shipdeck test tube skill (`enabler-test-tube-skills.md`).
 
 ## Strategy
 
@@ -35,16 +35,7 @@ Each suite groups its tests in its own folder. Backend: under `tests/`. Web: und
 
 ## Coverage requirement
 
-Minimum coverage of each level, measured per package (generic rule 24; a repository's own coverage rule overrides these values):
-
-| Platform | Unit | Use case | Feature | UI | Sanity | Overall |
-|---|---|---|---|---|---|---|
-| Backend | 50% | 50% | 50% | — | 80% | 70% |
-| Web | 40% | 40% | 40% | 50% | 60% | 50% |
-
-- Contract tests have no coverage minimum: they must exist and pass.
-- A new or changed package meets these minimums; never lower one to make a build pass.
-- Overall is the merged coverage of all levels of a package. It applies in addition to the level minimums.
+Required suites and minimum coverage: [`rules/testing-rules.md`](../rules/testing-rules.md). A repository's own coverage rule overrides its values.
 
 ## Unit test scope
 

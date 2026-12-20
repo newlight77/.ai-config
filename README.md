@@ -15,6 +15,8 @@ Rule of thumb: if it would still be true for a project that is not Kapita and is
 ```
 .ai-config/
 ├── rules/generic-rules.md        mandatory rules (numbering kept from the original rules file)
+├── rules/architecture-rules.md   mandatory architecture rules
+├── rules/testing-rules.md        mandatory test suites and coverage minimums
 ├── workflow.md                   Ask → Plan → Agent, evidence, checkpoints, definition of done
 ├── canonical.md                  conflict resolution order across the layers
 ├── skills/                       generic-skills.md (index) + one file per topic
