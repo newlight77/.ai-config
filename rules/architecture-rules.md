@@ -65,6 +65,8 @@ Each repository's structure: its `docs/architecture/` (atomic hexagonal architec
   never a higher one.
 - **F3. Only the container level (pages, or a context's featured views) calls the backend** and holds data
   fetching. Lower levels get data and callbacks as inputs.
+  A page asks a **port** (a trait or interface in the site's words); only the site's adapters and root name the
+  backend client (ADR 0062).
 - **F4. The design-system package is generic:** token-styled UI with no domain vocabulary, API call or use case.
   Feature components stay in the owning context or app.
 - **F5. Split before adding:** a large page or component is split into components, hooks or helpers first.
