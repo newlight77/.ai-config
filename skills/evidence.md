@@ -33,3 +33,4 @@ When executing changes, run the project's Makefile targets (do not invent comman
 - `cd testing && make test-e2e && cd -`
 - `make format && make lint`
 - `make test-regression`
+- Shipdeck: `make check-test-suites` (every context has its seven suites, V1 and V2 with the same test names, every exception listed with a reason)
