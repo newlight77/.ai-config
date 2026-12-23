@@ -62,5 +62,5 @@ When authoring prompts for agents, include:
 
 ## Task Tracking
 
-- Plan → `work/tasks/todo.md` with checkable items
-- Lessons → `work/tasks/lessons.md` after corrections
+- Plan → `work/v2/tasks/todo.md` with checkable items
+- Lessons → `work/v2/tasks/lessons.md` after corrections
