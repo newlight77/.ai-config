@@ -22,6 +22,6 @@ Read the files of the areas you touch; `process-rules.md` applies to every chang
 | `observability-rules.md` | propagation, logging, analytics privacy | 9 |
 | `spec-rules.md` | specs and reviews | 26 |
 | `backend-rules.md` | backend stack, code, lint | 17, 26 |
-| `coding-rules.md` | shell, web lint, scripts, generated files, Makefile, env files, bug finding | 16, 18, 20, 21, 26 |
+| `coding-rules.md` | shell, web lint, scripts, generated files, Makefile, env files, bug finding, disk cleanup | 16, 18, 20, 21, 26, 27 |
 | `frontend-rules.md` | design system, placement, Figma | 7, 14, 15, 26 |
 | `operations-rules.md` | infrastructure as code, cluster | 22, 26 |

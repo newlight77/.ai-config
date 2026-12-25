@@ -50,6 +50,18 @@ Skill: [`bug-finding.md`](../skills/bug-finding.md).
 - **Tests:** add `scripts/tests/test_<name>.py` (unittest) for non-trivial script logic. Doc generators may keep tests in `scripts/docs/tests/`.
 - **Docs:** add or update the tool's `README.md` and its row in `scripts/README.md` when adding a script or changing CLI subcommands.
 
+## Disk space: old build outputs
+
+**Rule 27. Clean up builds that are no longer used**, anywhere under the workspace, to free disk space.
+
+- **When:** at the end of a task that built something; before a large build when the disk is short (`df -h .`); and whenever a build or Docker fails for lack of space.
+- **What goes:** what you built for a task that is finished (temporary site builds, throwaway build folders, worktrees you added, test containers, networks and images you created); and older outputs that nothing uses any more: Rust `target/`, `dist/`, `coverage/`, tool caches.
+- **How:** use the repository's `make clean` (or `clean-<component>`) where it has one. Elsewhere remove only build output folders; a `target/` is one only next to a `Cargo.toml`.
+- **Still in use:** check first that no build, test run, server or other session is using the folder or container. Keep the outputs of work in progress, since removing them costs a full rebuild.
+- **Never:** source files, `.env*` files, `node_modules` and `.venv` (rule of `clean`), Docker volumes or databases, a worktree with uncommitted changes.
+- **Not yours:** ask before removing anything you did not create, other than what `make clean` covers in the repository you are working in, and before any machine-wide prune (`docker system prune`).
+- **Report** what was removed and how much space it freed.
+
 ## Make target behaviour
 
 - `install`: idempotent; safe to re-run. No side effects beyond the local virtualenv / `node_modules`.
