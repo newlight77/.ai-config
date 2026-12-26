@@ -35,4 +35,5 @@ When executing changes, run the project's Makefile targets (do not invent comman
 - `make test-regression`
 - `aisecscan scan . --fail-on HIGH` when AI configuration or prompts changed (rule 28, [`security.md`](security.md))
 - `gitleaks git . --staged --redact` on the staged changes (rule 28)
+- Semgrep with the repository's `BASELINE` when code changed ([`security.md`](security.md))
 - Shipdeck: `make check-test-suites` (every context has its seven suites, V1 and V2 with the same test names, every exception listed with a reason)

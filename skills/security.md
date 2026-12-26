@@ -55,6 +55,15 @@ gitleaks dir . --redact --no-banner              # working tree, ignored files i
 - A false positive: add its fingerprint to `.gitleaksignore` with a comment giving the reason (approval: rule 28).
 - A clean result only means no known pattern matched.
 
+## Code scan (Semgrep)
+
+```bash
+pipx run --spec semgrep==1.190.0 semgrep scan --config p/default --metrics=off \
+  --severity ERROR --error --baseline-commit <BASELINE from code-scan.yml> --exclude .github .
+```
+
+`--baseline-commit` needs a clean working tree. Drop it to see the older findings too. Secrets are left to Gitleaks and workflows to zizmor.
+
 ## Workflow scan (zizmor)
 
 ```bash
