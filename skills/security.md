@@ -1,0 +1,88 @@
+# Security: scan AI configuration, build secure by design
+
+**When to use:** changing AI configuration or prompts, adding a skill / hook / agent / MCP server, designing a feature that touches auth, user data, external input, secrets or dependencies. Mandatory part: rule 28 ([`security-rules.md`](../rules/security-rules.md)).
+
+## 1. Scan AI configuration (aisecscan)
+
+[aisecscan](https://github.com/jassics/aisecscan) is a static scanner. Install the version CI pins:
+
+```bash
+pipx install aisecscan==1.0.1
+```
+
+```bash
+aisecscan scan .                                 # .claude/, .mcp.json, CLAUDE.md, skills
+aisecscan scan . --include-user                  # also ~/.claude
+aisecscan scan . --severity-threshold HIGH
+aisecscan scan . --output sarif --output-file aisecscan.sarif
+aisecscan scan . --fail-on HIGH                  # the gate: nonzero exit on HIGH+
+aisecscan scan . --list-scanned                  # which files were really read
+aisecscan list-checks
+```
+
+- Without `--fail-on`, any finding (even LOW) exits nonzero.
+- Run it from the workspace root and from each repository you changed.
+- Online runs send bundled dependency names and versions to OSV.dev; `--offline` skips that.
+- `aisecscan probe` sends flagged content to the Anthropic API with your key: ask the user first.
+- Raising the pinned version: read the release's changes, then update this file and every `ai-config-security.yml`.
+
+### What it does not cover
+
+**A green scan does not mean Cursor, Gemini, Copilot or ChatGPT configuration was checked.** Version 1.0.1 targets Claude Code; upstream lists other assistants as roadmap. It does not read `.cursor/`, `AGENTS.md`, `GEMINI.md`, rule files, prompt files or hook scripts. Run the workspace check for those (hidden characters, secrets, download-and-run commands; values are never printed):
+
+```bash
+python3 .ai-config/scripts/check_ai_files.py <repository>     # AI files only
+python3 scripts/check_ai_files.py . --all                     # inside .ai-config
+```
+
+Silence a reviewed false positive on its line with `ai-scan: allow <reason>`. It matches known patterns only, so apply section 2 too. Files pasted or configured in ChatGPT or other web tools are not in the repository: check them where they live.
+
+## Secret scan (Gitleaks)
+
+CI runs [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 over the commits made after the `BASELINE` in each repository's `secret-scan.yml` (older history is not gated). Run it before committing:
+
+**With `color.ui=always` in your git config, `gitleaks git` reads nothing and still reports success.** Export this first, and check that the output does not say `0 commits scanned` (`--staged` reports bytes instead):
+
+```bash
+export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=color.ui GIT_CONFIG_VALUE_0=false
+gitleaks git . --redact --no-banner              # committed history
+gitleaks git . --staged --redact --no-banner     # staged changes only
+gitleaks dir . --redact --no-banner              # working tree, ignored files included
+```
+
+- Always pass `--redact`, so a secret is not copied into logs or an agent's context.
+- A real leak: revoke and rotate first. Removing the line leaves it in history; rewriting history needs the user's approval.
+- A false positive: add its fingerprint to `.gitleaksignore` with a comment giving the reason (approval: rule 28).
+- A clean result only means no known pattern matched.
+
+## Workflow scan (zizmor)
+
+```bash
+pipx run --spec zizmor==1.33.1 zizmor --offline --min-severity high .github/workflows
+```
+
+It gates in `.ai-config` and the workspace repository and only reports in the others until their existing findings are fixed. Pin actions to a commit SHA.
+
+## 2. Review checklist for AI configuration and prompts
+
+- **Permissions:** no bypass mode, no `Bash(*)`. An allow rule on an interpreter or package runner (`python3 *`, `pnpm exec *`, `npx *`, `make *`) allows any code: keep it as narrow as the command you need.
+- **Hooks:** local, versioned scripts; no download-and-execute, no network in context-injecting hooks, a `timeout` on each.
+- **MCP:** known servers only, HTTPS, pinned packages, no auto-trust of all project servers, no secret in `env`.
+- **Skills, agents, plugins:** read the whole content and bundled scripts; least tools; bounded turns.
+- **Prompts and instructions:** no secrets, tokens, customer data or internal hosts that are not needed (more so in a public repository); nothing telling the model to override earlier rules, no obfuscated or base64 blocks.
+- **Untrusted input:** an agent that reads outside content must not also push, deploy, send or delete without approval.
+
+## 3. Secure by design checklist (features)
+
+Before coding, answer: what is protected, who may act, where does untrusted input enter?
+
+- **Access:** deny by default; authenticate and authorise on the server in the use case, per resource and per tenant (no IDOR); least privilege for service accounts.
+- **Input and output:** validate at driver adapters (type, size, allow-list); parameterised queries; encode output; no shell string built from input; check URLs before fetching (SSRF); bound uploads and paths.
+- **Secrets and data:** secret store or environment only; TLS; encrypt sensitive data at rest; no PII or tokens in logs, URLs or analytics (rule 9, [`observability.md`](observability.md)).
+- **Sessions and abuse:** secure, HttpOnly, SameSite cookies; CSRF protection; rate limits and timeouts.
+- **Failures:** fail closed; no stack traces or internals to clients; audit log for security-relevant actions.
+- **Supply chain:** lockfiles, pinned versions, dependency audit, minimal CI `permissions`; no self-hosted runner on public repositories.
+- **LLM features:** model output is untrusted input; no model-chosen action without server-side authorisation.
+- **Tests:** cover the refusals (unauthenticated, wrong tenant, oversize, malformed) in use case and feature tests.
+
+No checklist or scanner removes every risk. Say what was checked and what was not.

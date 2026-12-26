@@ -25,3 +25,4 @@ Read the files of the areas you touch; `process-rules.md` applies to every chang
 | `coding-rules.md` | shell, web lint, scripts, generated files, Makefile, env files, bug finding, disk cleanup | 16, 18, 20, 21, 26, 27 |
 | `frontend-rules.md` | design system, placement, Figma | 7, 14, 15, 26 |
 | `operations-rules.md` | infrastructure as code, cluster | 22, 26 |
+| `security-rules.md` | security scan, secure by design, AI config and prompts | 28 |

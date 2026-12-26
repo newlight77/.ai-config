@@ -1,0 +1,38 @@
+name: AI config security
+
+# Rule 28 (.ai-config/rules/security-rules.md): aisecscan reads the Claude Code
+# files and fails on HIGH or CRITICAL; check_ai_files.py covers the other
+# assistants' files and prompts.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ai-config:
+    name: Scan AI config
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.13'
+
+      - name: aisecscan
+        run: |
+          python3 -m venv "$RUNNER_TEMP/aisecscan"
+          "$RUNNER_TEMP/aisecscan/bin/pip" install --quiet aisecscan==1.0.1
+          "$RUNNER_TEMP/aisecscan/bin/aisecscan" scan . --fail-on HIGH
+
+      - name: AI files aisecscan does not read
+        run: python3 scripts/check_ai_files.py . --all

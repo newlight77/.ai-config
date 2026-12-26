@@ -18,6 +18,7 @@
 |-----------|---------|------------|
 | Architecture, hexagons, vertical slices, atomic hexagonal layout | hexagon, port, adapter, bounded context, new context, vertical slice, layout | `architecture.md` |
 | Method: triple loop (BSDD, ASDD, TDD), picking and delivering a spec | spec, SDD, BSDD, ASDD, triple loop, queue, story | `spec-driven.md` |
+| **Security** (AI config and prompt scan, secure by design) | security, secure, aisecscan, secret, auth, permission, MCP, hook, skill, prompt injection, vulnerability | `security.md` |
 | Backend (Python, FastAPI, DB) | python, fastapi, sqlalchemy, poetry, ruff, mypy, migration, bff, endpoint | `backend.md` |
 | Frontend web (React, TS, Tailwind) | react, tsx, tailwind, vite, vitest, eslint, pnpm | `web.md` |
 | **Lint before finish** (backend ruff/mypy, web eslint/type-check/build) | lint, type-check, ruff, mypy, eslint, before finishing | `backend.md`, `web.md` § Lint before finishing; enforced by `.ai-config/hooks/post-tool.py` + `stop-lint-reminder.py` |
