@@ -75,6 +75,16 @@ trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.ya
 
 A chart that needs values is scanned on its own with `--helm-values <chart>/ci/scan-values.yaml`; add new services to that file. Trivy only warns when it cannot render a chart, so CI fails on `Skipping chart`. `.trivyignore.yaml` lists debt: remove the line when the file is fixed.
 
+## Dependency scan (OSV-Scanner)
+
+OSV-Scanner 2.8.1, pinned by checksum, over every committed lockfile:
+
+```bash
+osv-scanner scan source --no-resolve -L <lockfile> [-L <lockfile> ...]
+```
+
+CI fails on HIGH or CRITICAL advisories that `.osv-ignore` does not list (`<package> <advisory> <score>`). That file is debt: upgrade and remove the line. It also runs nightly, so `main` turns red when an advisory is published for a version in use.
+
 ## Workflow scan (zizmor)
 
 ```bash
