@@ -64,6 +64,17 @@ pipx run --spec semgrep==1.190.0 semgrep scan --config p/default --metrics=off \
 
 `--baseline-commit` needs a clean working tree. Drop it to see the older findings too. Secrets are left to Gitleaks and workflows to zizmor.
 
+## Image and chart scan (Trivy)
+
+Trivy 0.77.0, checks for Dockerfiles, Kubernetes and Helm only: no secret scan (Gitleaks) and no lockfile scan. Download the release archive and verify it against its checksums file; do not use the action (releases compromised in March 2026).
+
+```bash
+trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.yaml \
+  --skip-check-update --disable-telemetry --skip-dirs '**/node_modules' .
+```
+
+A chart that needs values is scanned on its own with `--helm-values <chart>/ci/scan-values.yaml`; add new services to that file. Trivy only warns when it cannot render a chart, so CI fails on `Skipping chart`. `.trivyignore.yaml` lists debt: remove the line when the file is fixed.
+
 ## Workflow scan (zizmor)
 
 ```bash
