@@ -61,7 +61,7 @@ gitleaks dir . --redact --no-banner              # working tree, ignored files i
 pipx run --spec zizmor==1.33.1 zizmor --offline --min-severity high .github/workflows
 ```
 
-It gates in `.ai-config` and the workspace repository and only reports in the others until their existing findings are fixed. Pin actions to a commit SHA.
+A repository's `workflow-scan.yml` only reports while it still has High findings (`continue-on-error`). Pin actions to a commit SHA.
 
 ## 2. Review checklist for AI configuration and prompts
 
