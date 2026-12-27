@@ -75,6 +75,16 @@ trivy config --severity HIGH,CRITICAL --exit-code 1 --ignorefile .trivyignore.ya
 
 A chart that needs values is scanned on its own with `--helm-values <chart>/ci/scan-values.yaml`; add new services to that file. Trivy only warns when it cannot render a chart, so CI fails on `Skipping chart`. `.trivyignore.yaml` lists debt: remove the line when the file is fixed.
 
+## OS packages in images
+
+The release scans the pushed digest and warns. To check one locally:
+
+```bash
+trivy image --scanners vuln --pkg-types os --severity HIGH,CRITICAL --ignore-unfixed <image>
+```
+
+An end-of-life base has no fixes left to apply: move to a supported tag. When the base is current but lags, add `USER 0`, `RUN apk upgrade --no-cache`, then the non-root `USER` again. A package the image pins (nginx) only moves with a newer tag.
+
 ## Dependency scan (OSV-Scanner)
 
 OSV-Scanner 2.8.1, pinned by checksum, over every committed lockfile:
