@@ -24,7 +24,7 @@ aisecscan list-checks
 - Run it from the workspace root and from each repository you changed.
 - Online runs send bundled dependency names and versions to OSV.dev; `--offline` skips that.
 - `aisecscan probe` sends flagged content to the Anthropic API with your key: ask the user first.
-- Raising the pinned version: read the release's changes, then update this file and every `ai-config-security.yml`.
+- Raising the pinned version: read the release's changes, then update this file and every `security-ai-config.yml`.
 
 ### What it does not cover
 
@@ -39,7 +39,7 @@ Silence a reviewed false positive on its line with `ai-scan: allow <reason>`. It
 
 ## Secret scan (Gitleaks)
 
-CI runs [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 over the commits made after the `BASELINE` in each repository's `secret-scan.yml` (older history is not gated). Run it before committing:
+CI runs [Gitleaks](https://github.com/gitleaks/gitleaks) 8.30.1 over the commits made after the `BASELINE` in each repository's `security-secret-scan.yml` (older history is not gated). Run it before committing:
 
 **With `color.ui=always` in your git config, `gitleaks git` reads nothing and still reports success.** Export this first, and check that the output does not say `0 commits scanned` (`--staged` reports bytes instead):
 
@@ -59,7 +59,7 @@ gitleaks dir . --redact --no-banner              # working tree, ignored files i
 
 ```bash
 pipx run --spec semgrep==1.190.0 semgrep scan --config p/default --metrics=off \
-  --severity ERROR --error --baseline-commit <BASELINE from code-scan.yml> --exclude .github .
+  --severity ERROR --error --baseline-commit <BASELINE from security-code-scan.yml> --exclude .github .
 ```
 
 `--baseline-commit` needs a clean working tree. Drop it to see the older findings too. Secrets are left to Gitleaks and workflows to zizmor.
@@ -101,7 +101,7 @@ CI fails on HIGH or CRITICAL advisories that `.osv-ignore` does not list (`<pack
 pipx run --spec zizmor==1.33.1 zizmor --offline --min-severity high .github/workflows
 ```
 
-A repository's `workflow-scan.yml` only reports while it still has High findings (`continue-on-error`). Pin actions to a commit SHA.
+A repository's `security-workflow-scan.yml` only reports while it still has High findings (`continue-on-error`). Pin actions to a commit SHA.
 
 ## 2. Review checklist for AI configuration and prompts
 

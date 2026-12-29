@@ -1,4 +1,4 @@
-name: AI config security
+name: Security — AI config
 
 # Rule 28 (.ai-config/rules/security-rules.md): aisecscan reads the Claude Code
 # files and fails on HIGH or CRITICAL; check_ai_files.py covers the other

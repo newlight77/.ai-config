@@ -1,4 +1,4 @@
-name: Workflow scan
+name: Security — Workflow scan
 
 # Rule 28: zizmor over the GitHub Actions workflows (High findings).
 

@@ -1,4 +1,4 @@
-name: Code scan
+name: Security — Code scan
 
 # Rule 28: Semgrep CE. Fails on ERROR findings that are new since BASELINE; older
 # findings are not gated. Secrets are Gitleaks' job and workflows zizmor's.
