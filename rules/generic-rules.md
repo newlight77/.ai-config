@@ -20,6 +20,7 @@ Read the files of the areas you touch; `process-rules.md` applies to every chang
 | `architecture-rules.md` | system design, data ownership, hexagonal and atomic layers | 6, 25 |
 | `testing-rules.md` | suites, coverage, Robot vocabulary | 8, 13, 24 |
 | `observability-rules.md` | propagation, logging, analytics privacy | 9 |
+| `logging-rules.md` | log message format, entry and exit, levels, masking | 29 |
 | `spec-rules.md` | specs and reviews | 26 |
 | `backend-rules.md` | backend stack, code, lint | 17, 26 |
 | `coding-rules.md` | shell, web lint, scripts, generated files, Makefile, env files, bug finding, disk cleanup | 16, 18, 20, 21, 26, 27 |
