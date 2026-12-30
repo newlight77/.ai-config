@@ -42,6 +42,7 @@ Subject (≤ ~72 chars): `type(domain/context)/area: imperative summary`
 - **`(domain/context)`:** bounded domain or slice, slash-separated when nested (e.g. `orders/checkout`).
 - **`/area`:** where the change lands; the set is defined by the repository's session text (Kapita: `backend`, `web`, `testing`, `docs`, `cursor`).
 - Short imperative summary, no trailing period. After a blank line, a body: what, why, risk/rollback.
+- Footer `Refs: <ticket-id>` when the change has a ticket.
 - One small atomic commit per repository and per step. Never push, amend published commits or skip hooks unless asked.
 - `docs`-only commits may use `docs(domain/context): …`.
 

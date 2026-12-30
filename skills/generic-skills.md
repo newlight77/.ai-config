@@ -28,6 +28,7 @@
 | Tests, coverage, Robot Framework | test, coverage, robot, e2e, vitest, pytest, use case test, feature test | `testing.md` |
 | **New web context / app package** (Vitest ESM, test router) | vitest config, test router, new web package | `testing.md` § *Web frontend Vitest conventions* + `architecture.md` § *New web context scaffold* |
 | Logging, tracing, analytics hygiene, E2E debug | log, trace, telemetry, correlation, analytics, debug id | `observability.md` |
+| Commit message types and footers, code review comments | commit message, breaking change, review comment, conventional comments | `conventional-commit-skill.md` |
 | Log message format, entry and exit logs, log levels, masking | logging, logger, log level, mask, sensitive, PII | `logging-skill.md` |
 | Refactoring, extraction, migrations | refactor, extract, rename, move, migrate, clean up | `refactoring.md` |
 | Agent shell commands, file copies, non-interactive terminals | cp, shell, terminal, non-interactive, overwrite prompt | `shell.md` |
